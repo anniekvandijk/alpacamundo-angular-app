@@ -3,7 +3,7 @@ name: Build and publish Docker image production
 on:
   push:
     branches:
-      - release
+      - main
 
 permissions:
   contents: read

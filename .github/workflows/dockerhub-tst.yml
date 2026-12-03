@@ -3,7 +3,7 @@ name: Build and publish Docker image test
 on:
   push:
     branches:
-      - main
+      - develop
 
 permissions:
   contents: read
