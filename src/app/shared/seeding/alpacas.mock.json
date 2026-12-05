@@ -16,7 +16,7 @@
     "gender": "Hengst",
     "randomText": null,
     "studFee": 0,
-    "sellPrice": 0,
+    "sellPrice": 750,
     "offspring": [],
     "pedigree": null,
     "mainImage": {
@@ -45,7 +45,7 @@
         "width": 1500
       }
     ],
-    "description": "Qunta is een leuke beige hengst van onze Hero. Eet graag uit de hand en is altijd nieuwsgierig naar wat er gebeurt. <p>Qunta wordt verkocht als koppel samen met Q en Quinn.</p>",
+    "description": "Qunta is een leuke beige hengst van onze Hero. Eet graag uit de hand en is altijd nieuwsgierig naar wat er gebeurt. Hij is tam en kan goed gehanteerd worden.",
     "category": "Hengsten",
     "status": "Te koop"
   }, 
@@ -95,9 +95,9 @@
         "width": 1500
       }
     ],
-    "description": "Quest is een mooie witte hengst van onze Hero. Hij is een rustige jongen die graag bij zijn moeder in de buurt is.",
+    "description": "Quest is een mooie witte hengst van onze Hero. Hij is een rustige jongen in de hengstengroep. Hij is tam en kan goed gehanteerd worden.",
     "category": "Hengsten",
-    "status": "Niet te koop"
+    "status": "Te koop"
   }, 
   {
     "id": "5f40da53-aceb-4621-ab8a-f931897c3ee3",
@@ -195,7 +195,7 @@
         "width": 1500
       }
     ],
-    "description": "Q is een vrolijke hengstje, klein van stuk, maar staat altijd vooraan. Q is een inventief mannetje en daarom naar 007 Q genoemd. <p>Q wordt verkocht als koppel samen met Qunta en Quinn.</p>",
+    "description": "Q is een vrolijke hengstje, klein van stuk, maar staat altijd vooraan. Q is een inventief mannetje en daarom naar 007 Q genoemd.<p>Hij is tam en kan goed gehanteerd worden.",
     "category": "Hengsten",
     "status": "Te koop"
   },  
@@ -245,7 +245,7 @@
         "width": 1500
       }
     ],
-    "description": "Quinn is een vrolijke hengst die altijd in is voor een dolle bui. Hij is fors van stuk, net zoals alle nakomelingen van Cala Luna.<p>Quinn wordt verkocht als koppel samen met Q en Qunta.</p>",
+    "description": "Quinn is een vrolijke hengst die altijd in is voor een dolle bui. Hij is fors van stuk, net zoals alle nakomelingen van Cala Luna.<p>Dit is een echte hengst en zou ingezet kunnen worden als dekhengst.",
     "category": "Hengsten",
     "status": "Te koop"
   },
@@ -376,7 +376,7 @@
     "images": [],
     "description": "<p>Fleece: 20.16µ SD 4.10 CV 20.30% SF 19.50µ (taken on 1st July 2010 at 1 Year and 11 Months of age) Fibre Testing Authority: SGS</p>\n<p>Peruvian Ntherough is a stunning young male who has just started his working life. He has great presence, a beautiful head, strong bone and a highly organised, dense and bright fleece. Ntherough has a great pedigree with Majestic Farm's Jeremiah and Jericho as sire and grandsire. Both of these males are champions and Jericho's progeny have won over 120 championships.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "06a029b8-49f8-46ce-8765-6d5f5d0c5657",
@@ -456,7 +456,7 @@
     "images": [],
     "description": "<p>BARRABINDA Flinders Star of TOFT (AUS) is the Grandson of the legendary PURREMBETE El Dorado and son of the legendary PURREMBETE Inti. BARRABINDA Flinders Star exhibits all the stature and presence of his famous bloodline.</p>\n<p>BARRABINDA Flinders Star has a very typey handsome head on a beautifully conformed strong boned frame. He is unique extremely consistent mid to light fawn coloured alpaca with a consistent fine, well organised bright, soft handling fleece with an impressive lack of guard hair. As you can clearly see from his fleece statistics Flinders Star is maintaining real quality in his fleece as he ages. He is maintaining fineness and his CV and SD is very impressive and this consistency is reflected in his fleece and that of his cria. Flinders Star is passing all of these positive traits onto his offspring and is rapidly gaining a reputation for producing champion alpacas.</p>\n<p>His first offspring excelled in the showring in 2011 winning Chamionships at the BAS National Show the BAS Kenilworth Show. Check out the show records of his progeny to see the quality of the traits this male is passing onto his sons and daughters. Flinders Star 's offspring exhibit a fine well defined, well organised, dense, crimped fleece with very little guard hair. They share their fathers classic conformation and some fine examples can be viewed at TOFT.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "090eb2ff-4f82-4e9a-af93-04f1c29f8e72",
@@ -616,7 +616,7 @@
     "images": [],
     "description": "<p>TOFT Jaina is a beautifully balanced, well conformed and compact alpaca with a very typey head showing excellent coverage, Exhibiting a well crimped, dense fleece, consistent throughout. Considering his age and his prolific working life he is maintaining a truly amazing CV and SD.</p>\n<p>Jaina is putting some very elegant fine fleeced cria on the ground in colours ranging from mid fawn to black. In 2011 they topped their class in the BAS National and the BAS Kenilworth shows acheived championships in both and took many rosettes at the Heart of England Fleece Show. If it is fineness and quality you want in all colours then Toft Jaina is the boyo for you.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "1d7800d3-7a84-4b82-9e13-25cb656f425e",
@@ -838,7 +838,7 @@
     "images": [],
     "description": "<p>Claudius heeft zowel aan de kant van de vader als aan de kant van de moeder zeer betrouwbare bloedlijnen. Moeder heeft op 7-jarige leeftijd een vacht van 20.7 micron, vader op dezelfde leeftijd 22 micron.</p>\n<p>Zijn vacht is zeer dicht en fijn. Van op de kruin tot in de teen zien we een zeer goede bundeling, een diepe crimp met medium-frequentie, en een zeer goede uniformiteit.</p>\n<p>Daarnaast heeft Claudius een présence die aanspreekt...</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "20d24d85-035e-4a05-8e9b-407e30f84e51",
@@ -1318,7 +1318,7 @@
     "images": [],
     "description": "<p>Kalgoorlie Gold ET was een dekhengst van Ambersun uit Australië. Tot augustus 2012 heeft hij in\u00A0Duitsland gestaan. Helaas is hij daar niet genoeg ingezet om zijn kwaliteiten te bewijzen. Alleen in 2009 heeft hij deelgenomen aan een show met 140 dieren, daar was hij het beste dier van de dag, oftewel Grand Champion.</p>\n<p>Zijn laatste wolanalyse dateert van 2010, maar met een micron van 16,4 en een SD van 3,3 kunnen we een mooie kwaliteits verbetering maken in vele alpaca kuddes binnen Europa.</p>\n<p>Zijn vader is de meest bekende hengst in Australië, Jolimont Warrior, die nog steeds op zijn hoge leeftijd zorgt voor overwinningen in de nakomelingen klasse op shows.</p>\n<p>Zijn broer Ambersun Carpe Diem staat in Zwitserland en behoort tevens tot de top dekhengsten.</p>\n",
     "category": "Externe hengsten",
-    "status": "Overleden"
+    "status": "NVT"
   },
   {
     "id": "2f5e9492-2179-40f0-910c-526206dfcab6",
@@ -1524,9 +1524,9 @@
         "width": 1280
       }
     ],
-    "description": "<p>O'Neill is een super stoere donkerbruine hengst. Hij is zeer nieuwsgierig en niet snel bang. Hij speelt graag met zijn maatje Odin, die van dezelfde leeftijd is.<p>De geschoren vacht van 2024 is te bekijken.</p>",
+    "description": "<p>O'Neill is een super stoere donkerbruine hengst. Hij is zeer nieuwsgierig en niet snel bang. Hij speelt graag met zijn maatje Odin, die van dezelfde leeftijd is.",
     "category": "Hengsten",
-    "status": "Te koop"
+    "status": "Niet te koop"
   },
   {
     "id": "3659d191-bbfd-44b4-be95-c76502f92233",
@@ -1610,7 +1610,7 @@
     "images": [],
     "description": "<p>Toft Timogen is a truly stunning dark brown male who dominated the show ring in the UK in 2014 and 2015 in both halter and fleece classes. From a cria this male stood out as something extraordinary and as he has matured he has grown into an exceptional alpaca that exhibits all the positive traits that are desired by the most discerning breeders.</p>\n<p>Conformationally Timogen is very correct in all aspect of his frame and movement. His substance of bone is high and when combined with his deep body and wide chest he presents very well when standing and in motion. His growth rate has been fast, he has matured early and with vigor.</p>\n<p>The fleece that this male is growing is outstanding in all traits. He is ultrafine testing just over 15 micron on his second fleece and the fibres are extremely uniform as the standard deviation from the sample suggests. Each small well aligned staple contains fibres that are bright, deep crimping and consistent in colour. The high fleece yield this male is producing is also due to the excellent length of fibre he is growing and the high follicular density.</p>\n<p>The third aspect that stands Toft Timogen in a league of his own is the fantastic pedigree he has. His sire is the famous Lavender Park Tulley who is having a monumental influence in the UK right now and also his dam who at five years of age is still stunning with a fine, dense and long staples fleece. Both his sire and dam are champions at the BAS National Show and many shows subsequently.</p>\n<p>Toft Timogen is the ideal male for those looking to impart elite quality in their coloured breeding programme. Females pregnant to Toft Timogen are for sale via our sales page here.\u00A0</p>\n<p>Toft Timogen is co-owned by Toft Alpacas, Patou Alpacas and Redens Alpacas.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "39b05df8-5ff2-4f87-ae71-0afb5451ce35",
@@ -1762,7 +1762,7 @@
       }
     ],
     "description": "<p>Nigel is een compact gebouwde bruine hengst met dezelfde kleur als zijn vader\u00A0Sunsetestate Kieren. Hij heeft een zeer dichte vacht.\u00A0\u00A0</p>\n",
-    "category": "Hengsten",
+    "category": "Dekhengsten",
     "status": "Niet te koop"
   },
   {
@@ -2072,7 +2072,7 @@
         "width": 1500
       }
     ],
-    "description": "<p>Gucci is een eenkleurige fawn hengst van Ambersun Pumpkin en Ambersun Kalgoorlie Gold. Beide ouders zijn geregistreerd bij de AAA. Gucci is de eerste cria van Kalgoorlie Gold in Nederland en ook één van de laaste, want Kalgoorlie is in juli 2013 helaas overleden. Hij heeft een unieke bloedlijn die vrijwel niet, of mogelijk helemaal niet in Nederland te krijgen is.</p>\n<p>Hij heeft bewezen dat hij tot de toppers van de Benelux behoort. Naarmate hij ouder wordt doet hij het beter op shows en haalt hij zijn concurrenten in. Zijn vader heeft hem een fleece meegegeven die fijn blijft en een goede handle houdt.</p>\n<p>Het is een zeer lieve hengst die graag komt kijken als er mensen in de wei zijn. Ondertussen, na zoveel jaar, kunnen we wel stellen dat hij de spil is hengstenkudde, altijd de rust zelf en nooit gemeen tegen een andere alpaca die we bij hem zetten. Zeer sociaal karakter die de rust in een kudde goed kan bewaren.</p>\n",
+    "description": "<p>Gucci is een eenkleurige fawn hengst van kin en Ambersun Kalgoorlie Gold. Beide ouders zijn geregistreerd bij de AAA. Gucci is de eerste cria van Kalgoorlie Gold in Nederland en ook één van de laaste, want Kalgoorlie is in juli 2013 helaas overleden. Hij heeft een unieke bloedlijn die vrijwel niet, of mogelijk helemaal niet in Nederland te krijgen is.</p>\n<p>Hij heeft bewezen dat hij tot de toppers van de Benelux behoort. Naarmate hij ouder wordt doet hij het beter op shows en haalt hij zijn concurrenten in. Zijn vader heeft hem een fleece meegegeven die fijn blijft en een goede handle houdt.</p>\n<p>Het is een zeer lieve hengst die graag komt kijken als er mensen in de wei zijn. Ondertussen, na zoveel jaar, kunnen we wel stellen dat hij de spil is hengstenkudde, altijd de rust zelf en nooit gemeen tegen een andere alpaca die we bij hem zetten. Zeer sociaal karakter die de rust in een kudde goed kan bewaren.</p>\n",
     "category": "Dekhengsten",
     "status": "Niet te koop"
   },
@@ -2317,7 +2317,7 @@
     ],
     "description": "<p>Odessa, onze echte meisje-meisje. Ze gedraagt zich vanaf dag 1 als een echte dame.\u00A0</p>\n",
     "category": "Merries",
-    "status": "Niet te koop"
+    "status": "Overleden"
   },
   {
     "id": "5c5efefe-421b-423a-821c-07d3bbc0b9b6",
@@ -2425,7 +2425,7 @@
         "width": 1328
       }
     ],
-    "description": "<p>Odin is een mooie witte hengst en een hengst op alle fronten. Altijd in voor een partijtje spelen met andere leeftijdsgenoten :) Hij heeft een mooi stevig postuur.<p>De geschoren vacht van 2024 is te bekijken.</p>",
+    "description": "<p>Odin is een mooie witte hengst en een hengst op alle fronten. Altijd in voor een partijtje knokken met andere leeftijdsgenoten :) Hij heeft een mooi stevig postuur.<p>Zijn vader, AdP Udeen,  is een nakommeling van Waratah Flats Earl Grey en van Pinecroft Dee Dee. Zijn vader werd meerdere keren reserve kleurkampioen, Kleurkampioen en Reserve kampioen hengsten en tijdens de show in Assen 2018 werd zijn vader Kampioen van de show.",
     "category": "Hengsten",
     "status": "Te koop"
   },
@@ -2470,7 +2470,7 @@
     "images": [],
     "description": "<p>Marco Polo is een dekhengst van Ambersun alpacas uit Australië. Hij heeft zich reeds bewezen op meerdere shows in Duitsland. Nu staat Marco Polo ter beschikking voor dekkingen op Alpaca-Ranch in Meeden.</p>\n<p>Marco Polo heeft een enorme dichte vacht waarin de bundeling van de vezels schitterend tot uiting komen. De crimp is gelijkmatig verdeeld over het lichaam en in de vezel. Verder heeft hij een kort gedrongen lichaambouw en een rustig karakter.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "5e0a4ba6-1467-4c16-a765-15a21d805c69",
@@ -2675,7 +2675,7 @@
     "images": [],
     "description": "<p>Australia's most outstanding male. Australia's National Champion in 2004 (at five years of age), and sire of 2005 National Champion (Banksia Park Khan ET) and 2003 National Champion (Blue Grass Centurion).</p>\n<p>Winner of Austraia's ‘Grand Slam' for 2004, winning the country's three largest and most prestigious alpaca shows (National Classic, Royal Melbourne Show, Royal Sydney Show).</p>\n<p>The perfect combination of fineness, incredible density, crimp, lustre, coverage and conformation. Solid white male. Sired by Jolimont Conquistador.</p>\n<p>Jolimont Warrior - Australia's most sought after bloodline.</p>\n",
     "category": "Externe hengsten",
-    "status": "Overleden"
+    "status": "NVT"
   },
   {
     "id": "6f5219e1-b70a-4f5c-a11a-fc6f38052805",
@@ -3678,7 +3678,7 @@
     ],
     "description": "<p>Olivia is een super schattige spierwitte alpaca met een klein fawn vlekje op haar heup. Ze is de jongste van het jaar 2021 en doet met haar geboortegewicht van net 6 kilo dapper mee met de andere jonkies van het jaar die al ruim het dubbele wegen :)</p>\n",
     "category": "Merries",
-    "status": "Niet te koop"
+    "status": "Overleden"
   },
   {
     "id": "a6a040c3-bd5a-49f3-b2d9-88bf9f401ff8",
@@ -3765,13 +3765,13 @@
     ],
     "description": "<p>Rehea is in 2017 gekocht van Toft Alpacas uit Engeland.</p>\n",
     "category": "Fokmerries",
-    "status": "Niet te koop"
+    "status": "Overleden"
   },
   {
     "id": "a889bd71-cf0b-42bd-95e8-bb060668a8e1",
     "shortName": "Pumpkin",
     "shortNameSlug": "pumpkin",
-    "longName": "Ambersun Pumpkin",
+    "longName": "kin",
     "longNameSlug": "ambersun-pumpkin",
     "breed": "Huacaya",
     "dateOfBirth": "2009-03-10T00:00:00",
@@ -3813,8 +3813,8 @@
       "name": "IMG_1358_Pumpkin_0.JPG",
       "fileType": "image/jpeg",
       "about": null,
-      "alt": "Ambersun Pumpkin",
-      "title": "Ambersun Pumpkin",
+      "alt": "kin",
+      "title": "kin",
       "height": 259,
       "width": 389
     },
@@ -3826,20 +3826,20 @@
         "name": "IMG_1358_Pumpkin_0.JPG",
         "fileType": "image/jpeg",
         "about": null,
-        "alt": "Ambersun Pumpkin",
-        "title": "Ambersun Pumpkin",
+        "alt": "kin",
+        "title": "kin",
         "height": 259,
         "width": 389
       },
       {
         "id": "043fb404-13b2-401e-8d46-40110e7494b8",
         "path": null,
-        "oldUrl": "/sites/default/files/alpaca-images/Pumpkin%23285%23.JPG",
-        "name": "Pumpkin#285#.JPG",
+        "oldUrl": "/sites/default/files/alpaca-images/Pumpkin285.JPG",
+        "name": "Pumpkin285.JPG",
         "fileType": "image/jpeg",
         "about": null,
-        "alt": "Ambersun Pumpkin",
-        "title": "Ambersun Pumpkin",
+        "alt": "kin",
+        "title": "kin",
         "height": 1000,
         "width": 1504
       },
@@ -3850,8 +3850,8 @@
         "name": "Pumpkin004.jpg",
         "fileType": "image/jpeg",
         "about": null,
-        "alt": "Ambersun Pumpkin",
-        "title": "Ambersun Pumpkin",
+        "alt": "kin",
+        "title": "kin",
         "height": 853,
         "width": 1280
       }
@@ -3877,7 +3877,7 @@
     "gender": "Hengst",
     "randomText": null,
     "studFee": 0,
-    "sellPrice": 0,
+    "sellPrice": 750,
     "offspring": [],
     "pedigree": {
       "id": "c77a838f-5bc6-42df-a562-d2cd31ec7581",
@@ -4008,9 +4008,9 @@
         "width": 1600
       }
     ],
-    "description": "<p>Maddox is geboren met een heel bewolde fleece. Hij heeft crimp tot ongeveer in zijn tenen. Daarnaast heeft hij hele leuke oortjes.</p>\n<p>Op de keuring heeft hij het erg goed gedaan. Dit zou wel eens een toekomstig dekhengstje kunnen worden!\u00A0</p>\n",
+    "description": "<p>Maddox is geboren met een heel bewolde fleece. Hij heeft crimp tot ongeveer in zijn tenen. Daarnaast heeft hij hele leuke behaarde oortjes. Hij is haltermak kan goed gehanteerd worden. <p>Deze hengst is te koop en wordt in een set van drie verschillende kleurtjes hengsten aangeboden wit(Odin), fawn(Maddox) en bruin(O'Neill).<p>De geschoren vacht van 2024 is aanwezig om te bekijken.",
     "category": "Hengsten",
-    "status": "Niet te koop"
+    "status": "Overleden"
   },
   {
     "id": "b0d75467-85bc-469a-a325-50344e24ade8",
@@ -4517,7 +4517,7 @@
     ],
     "description": "<p>Ambria is in 2017 gekocht van Toft Alpacas uit Engeland.</p>\n<p>Ze is een mooi compacte vierkante merrie met zeer dense fleece.</p>\n<p>In Engeland heeft ze al een cria gehad met een goed showresultaat.\u00A0Haar nakomelingen geboren bij Alpacamundo hebben een goed resultaat op de keuring in Nederland geboekt. Tot nu toe zijn al haar nakomelingen dus in de prijzen gevallen.</p>\n<p>Ambria is drachtig van onze dekhengst Hero en zal begin juli 2021 moeten bevallen.\u00A0</p>\n",
     "category": "Fokmerries",
-    "status": "Niet te koop"
+    "status": "Overleden"
   },
   {
     "id": "ddc7b2e5-978f-4171-89f5-71122f7802ec",
@@ -4793,7 +4793,7 @@
     "images": [],
     "description": "<p>Winnaar van vele prijzen (meerdere keren kleurkampioen)</p>\n<p>Vacht (1e): 18.10µ SD (standaardafwijking) 4.60 1.70% boven 30 micron(µ) (Genomen op 13/04/2009 op de leeftijd van 1 Jaar en 1 Maand ) Wolanalyse-organisatie: Yocom-McColl Testing Laboratories</p>\n<p>Ariel Admon is een top kwaliteit rose grey hengst met een geweldig postuur en een uitstekende crimp. zijn vader (Qai Eros) is een zeer goede hengst en had op 6 jarige leeftijd nog een micron van 15,2 een dekking van deze hengst mag u niet missen. De eerste nakomelingen zijn rose grey en zwart.</p>\n",
     "category": "Externe hengsten",
-    "status": "Niet te koop"
+    "status": "NVT"
   },
   {
     "id": "ffdee1a1-4ded-461a-b7af-befb485e1a1c",
@@ -4886,6 +4886,117 @@
     ],
     "description": "<p>Cala Luna is een statige fawn kleurige merrie met goede bloedlijnen.</p>\n<p>Haar vader is de grijze hengst Ariel Admon, met al vele mooie prijzen op zijn naam. Zijn nakomelingen doen het ook erg goed. Haar moeder is een nakomeling van de befaamde hengst Benleigh Bellisimo.</p>\n<p>Haar eerste cria, Koby, heeft het erg goed gedaan in de showring.\u00A0</p>\n<p>\u00A0</p>\n",
     "category": "Fokmerries",
+    "status": "Niet te koop"
+  },
+  {
+    "id": "f8ad9581-2530-4dcd-b725-22cac7ebf46c",
+    "shortName": "Ricky",
+    "shortNameSlug": "ricky",
+    "longName": "Alpacamundo Ricky",
+    "longNameSlug": "alpacamundo-ricky",
+    "breed": "Huacaya",
+    "dateOfBirth": "2024-06-25T00:00:00",
+    "bornOnFarm": true,
+    "damName": "Toft Ambria",
+    "damId": "da2d5596-8237-4ada-8bda-f3ca383de719",
+    "sireId": "1e33bc34-55b6-46a7-8f28-f5b37aff968d",
+    "sireName": "Alpacamundo Hero",
+    "color": "Fawn",
+    "gender": "Hengst",
+    "randomText": null,
+    "studFee": 0,
+    "sellPrice": 0,
+    "offspring": [],
+    "pedigree": null,
+    "mainImage": {
+      "id": "f97ab088-4b9e-48f8-b24f-69cc7a9a809g",
+      "path": null,
+      "oldUrl": "",
+      "name": "Ricky_1.JPG",
+      "fileType": "image/jpeg",
+      "about": null,
+      "alt": "Ricky",
+      "title": "Ricky",
+      "height": 534,
+      "width": 534
+    },
+    "images": [],
+    "description": "<p>Onze Ricky is een mooi fawn kleurige hengstje, hij heeft een mooi uiterlijk en is een beetje klein van stuk, wat hem super schattig maakt. ",
+    "category": "Hengsten",
+    "status": "Te koop"
+  },
+  {
+    "id": "f8ad9581-2530-4dcd-b725-22cac7ebf46d",
+    "shortName": "Rachel",
+    "shortNameSlug": "rachel",
+    "longName": "Alpacamundo Rachel",
+    "longNameSlug": "alpacamundo-rachel",
+    "breed": "Huacaya",
+    "dateOfBirth": "2024-06-24T00:00:00",
+    "bornOnFarm": true,
+    "damName": "Alpacamundo Gwen",
+    "damId": "440175e0-0dd6-40f8-8748-09dffbbf3d92",
+    "sireId": "4dfeec10-dd9f-4e9c-bba1-3ae95c96f101",
+    "sireName": "Alpacamundo Gucci",
+    "color": "White",
+    "gender": "Merrie",
+    "randomText": null,
+    "studFee": 0,
+    "sellPrice": 0,
+    "offspring": [],
+    "pedigree": null,
+    "mainImage": {
+      "id": "f97ab088-4b9e-48f8-b24f-69cc7a9a809g",
+      "path": null,
+      "oldUrl": "",
+      "name": "Rachel_1.JPG",
+      "fileType": "image/jpeg",
+      "about": null,
+      "alt": "Rachel",
+      "title": "Rachel",
+      "height": 534,
+      "width": 534
+    },
+    "images": [],
+    "description": "<p>Leuke merrie van onze lieve moeder Gwen. Ze is een nieuwsgierig type en staat altijd overal vooraan.</p>",
+    "category": "Merries",
+    "status": "Niet te koop"
+  },
+  {
+    "id": "f8ad9581-2530-4dcd-b725-22cac7ebf46e",
+    "shortName": "Roxy",
+    "shortNameSlug": "roxy",
+    "longName": "Alpacamundo Roxy",
+    "longNameSlug": "alpacamundo-roxy",
+    "breed": "Huacaya",
+    "dateOfBirth": "2024-06-05T00:00:00",
+    "bornOnFarm": true,
+    "damName": "Alpacamundo Odessa",
+    "damId": "5affa85a-2f8a-4924-a7cf-035596baaa8a",
+    "sireId": "3f40da53-aceb-4621-ab8a-f931897c3ee3",
+    "sireName": "Alpacamundo Nigel",
+    "color": "Fawn",
+    "gender": "Merrie",
+    "randomText": null,
+    "studFee": 0,
+    "sellPrice": 0,
+    "offspring": [],
+    "pedigree": null,
+    "mainImage": {
+      "id": "f97ab088-4b9e-48f8-b24f-69cc7a9a809g",
+      "path": null,
+      "oldUrl": "",
+      "name": "Roxy_1.JPG",
+      "fileType": "image/jpeg",
+      "about": null,
+      "alt": "Roxy",
+      "title": "Roxy",
+      "height": 534,
+      "width": 534
+    },
+    "images": [],
+    "description": "<p>Zeer lieve en rustige merrie.</p>",
+    "category": "Merries",
     "status": "Niet te koop"
   }
 ]
