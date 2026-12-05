@@ -1,59 +1,47 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Link, LinkType } from '../models/link.model';
-import { environment } from 'src/environments/environment';
-import { HttpService } from 'src/app/shared/services/http-service';
-import { PutLinkRequest } from '../models/put-link-request.model';
-import { PutLinkTypeRequest } from '../models/put-linkType-request.model';
-import { PostLinkRequest } from '../models/post-link-request.model';
-import { PostLinkTypeRequest } from '../models/post-linkType-request.model';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Observable, defer, of, throwError } from 'rxjs';
+import { Link } from '../models/link.model';
+import { ErrorService } from 'src/app/shared/services/error.service';
+import linksData from 'src/app/shared/seeding/links/links.mock.json';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LinkService {
-  private httpService = inject(HttpService);
-  private url = `${environment.apiBaseUrl}/api/links`;
+  private errorService = inject(ErrorService);
+  private readonly linkTypes: string[] = [...new Set(linksData.map(link => link.linkType))];
+  private readonly links: Link[] = linksData;
 
-  getLinks(componentId: string): Observable<Link[]> {
-    return this.httpService.get<Link[]>(this.url, componentId);
+  getLinks(): Observable<Link[]> {
+    return defer(() => of(structuredClone(this.links)));
   }
 
   getLink(id: string, componentId: string): Observable<Link> {
-    return this.httpService.get<Link>(this.url.concat('/', id), componentId);
-  }
-
-  postLink(link: PostLinkRequest, componentId: string): Observable<Link> {
-    return this.httpService.post<Link>(this.url, link, componentId);
-  }
-
-  putLink(link: PutLinkRequest, componentId: string): Observable<Link> {
-    return this.httpService.put<Link>(this.url, link, componentId)
-  }
-
-  deleteLink(id: string, componentId: string): Observable<boolean> {
-    return this.httpService.delete(this.url.concat('/', id), componentId)
+    return defer(() => {
+      const link = this.links.find(link => link.id === id);
+      return link ? of(structuredClone(link))
+        : this.fail<Link>(componentId, 404, `Link '${id}' is niet gevonden.`);
+    });
   }
 
   // LinkTypes
 
-  getLinkTypes(componentId: string): Observable<LinkType[]> {
-    return this.httpService.get<LinkType[]>(this.url.concat('/linktypes'), componentId);
+  getLinkTypes(): Observable<string[]> {
+    return defer(() => of([...this.linkTypes]));
   }
 
-  getLinkType(id: string, componentId: string): Observable<LinkType> {
-    return this.httpService.get<LinkType>(this.url.concat('/linktypes/', id), componentId);
+  getLinkType(id: string, componentId: string): Observable<string> {
+    return defer(() => {
+      const linkType = this.linkTypes.find(linkType => linkType === id);
+      return linkType !== undefined ? of(linkType)
+        : this.fail<string>(componentId, 404, `Linkcategorie '${id}' is niet gevonden.`);
+    });
   }
 
-  postLinkType(linkType: PostLinkTypeRequest, componentId: string): Observable<LinkType> {
-    return this.httpService.post<LinkType>(this.url.concat('/linktypes'), linkType, componentId);
-  }
-
-  putLinkType(linkType: PutLinkTypeRequest, componentId: string): Observable<LinkType> {
-    return this.httpService.put<LinkType>(this.url.concat('/linktypes'), linkType, componentId)
-  }
-
-  deleteLinkType(id: string, componentId: string): Observable<boolean> {
-    return this.httpService.delete(this.url.concat('/linktypes/', id), componentId)
+  private fail<T>(componentId: string, status: number, message: string): Observable<T> {
+    const error = new HttpErrorResponse({ status, error: message });
+    this.errorService.handleError(componentId, error);
+    return throwError(() => error);
   }
 }

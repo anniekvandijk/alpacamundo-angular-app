@@ -13,6 +13,24 @@ ng build --configuration=test
 Production build:
 ng build --configuration=production
 
+## Static links
+
+Links are imported from [links.mock.json](src/app/shared/seeding/links/links.mock.json)
+and bundled during the build. LinkService reads links and their categories from
+memory without backend requests. Link images are stored alongside the JSON in
+[shared/seeding/links](src/app/shared/seeding/links) and copied to `assets/seeding/links`
+during the build. The link page uses these local images, not blob storage.
+Links retain only `imageName`; templates construct `assets/seeding/links/<imageName>`
+without image metadata or a stored image URL.
+Images were downloaded from `https://alpacamundo.blob.core.windows.net/links/`,
+except `alpacamarkt.svg`, sourced from [AlpacaMarkt](https://alpacamarkt.nl/images/logo-wf.1dbcab6.svg).
+Edit the JSON and rebuild/redeploy to publish changes. Link and category
+management components, routes and menu entries have been removed;
+LinkService only provides read operations.
+Each link's `linkType` is a category name (`string`), not an ID/name object.
+`getLinkTypes()` returns a flat `string[]` of unique category names;
+`getLinkType()` returns a single category name.
+
 ## E2e testing
 Run tests by clicking the arrow in the test file
 Run `npx playwright test` to run the tests headless

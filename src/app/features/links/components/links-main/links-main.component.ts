@@ -7,7 +7,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { HttploaderComponent } from 'src/app/shared/components/pageloader/httploader.component';
-import { environment } from 'src/environments/environment';
 
 @Component({
   standalone: true,
@@ -26,21 +25,19 @@ export class LinksMainComponent implements OnInit {
   readonly componentId = this.constructor.name;
   private linkService = inject(LinkService);
   groupedLinks$!: Observable<{ [key: string]: Link[] }>;
-  linkImagesUrl!: string;
   
   ngOnInit(): void {
-    this.linkImagesUrl = environment.storageUrls.linkImagesUrl;
-    this.groupedLinks$ = this.linkService.getLinks(this.componentId).pipe(
+    this.groupedLinks$ = this.linkService.getLinks().pipe(
       map((links) => this.groupLinksByType(links))
     );
   }
 
   private groupLinksByType(links: Link[]): { [key: string]: Link[] } {
     return links.reduce<{ [key: string]: Link[] }>((acc, link) => {
-      if (!acc[link.linkType.name]) {
-        acc[link.linkType.name] = [];
+      if (!acc[link.linkType]) {
+        acc[link.linkType] = [];
       }
-      acc[link.linkType.name].push(link);
+      acc[link.linkType].push(link);
       return acc;
     }, {});
   }

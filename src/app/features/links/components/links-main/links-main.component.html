@@ -15,7 +15,7 @@
             </mat-card-header>
             <mat-card-content>
               <img
-                src="{{ linkImagesUrl }}{{ link.image.name }}"
+                [src]="'assets/seeding/links/' + link.imageName"
                 alt="{{ link.title }}"
                 class="link-image"
               />
