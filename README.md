@@ -31,13 +31,6 @@ Each link's `linkType` is a category name (`string`), not an ID/name object.
 `getLinkTypes()` returns a flat `string[]` of unique category names;
 `getLinkType()` returns a single category name.
 
-## E2e testing
-Run tests by clicking the arrow in the test file
-Run `npx playwright test` to run the tests headless
-Rn `npx playwright test --ui` to run the tests with the UI
-
-Run `npx playwright show-report` to see the report
-
 ## How To deploy manually
 Need:
 - docker extension vsCode to easy build en push images.
