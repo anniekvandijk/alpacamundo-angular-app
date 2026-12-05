@@ -29,7 +29,7 @@
               "src/assets",
               {
                 "glob": "**/*",
-                "input": "src/app/shared/seeding/links",
+                "input": "src/app/shared/seeding/links/images",
                 "output": "assets/seeding/links",
                 "ignore": ["**/*.json"]
               }
