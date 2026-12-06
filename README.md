@@ -133,6 +133,13 @@ It confirms the content, derives the slug from the title and uses the
 The body can contain Markdown or HTML. After saving, it runs
 `npm run content:build` to validate the complete store, including the new entry.
 
+### Editing a link with Copilot
+
+Ask Copilot to edit an existing link to use the repository's
+[edit-link skill](.github/skills/edit-link/SKILL.md). It helps select the
+entry and confirm the requested changes, retains the existing slug unless
+explicitly changed, and validates the content after saving.
+
 ## How To deploy manually
 Need:
 - docker extension vsCode to easy build en push images.
