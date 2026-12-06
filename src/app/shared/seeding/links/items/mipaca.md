@@ -12,3 +12,7 @@ imageName: "mipaca-logo.png"
 ---
 
 Dit is de mascotte van Alpacamundo. Hij heeft zijn eigen site. Mipaca is een vrolijke alpaca die altijd in is voor een feestje!
+
+### Hoe Mipaca ontstond
+
+“Iedereen heeft een vrolijke mascotte nodig,” was mijn gedachte. Zo ontstond Mipaca.

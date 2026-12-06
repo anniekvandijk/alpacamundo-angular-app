@@ -8,7 +8,8 @@ mat-card-actions {
 mat-card-content {
     display: flex; 
     justify-content: space-between; 
-    align-items: center; 
+    align-items: center;
+    gap: 10px;
 }
 
 .link-type {
