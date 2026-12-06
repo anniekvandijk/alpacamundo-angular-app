@@ -24,6 +24,7 @@ import { HttploaderComponent } from 'src/app/shared/components/pageloader/httplo
 export class LinksMainComponent implements OnInit {
   readonly componentId = this.constructor.name;
   private linkService = inject(LinkService);
+  private readonly collator = new Intl.Collator('nl', { sensitivity: 'base' });
   groupedLinks$!: Observable<{ [key: string]: Link[] }>;
   
   ngOnInit(): void {
@@ -33,13 +34,16 @@ export class LinksMainComponent implements OnInit {
   }
 
   private groupLinksByType(links: Link[]): { [key: string]: Link[] } {
-    return links.reduce<{ [key: string]: Link[] }>((acc, link) => {
-      if (!acc[link.linkType]) {
-        acc[link.linkType] = [];
-      }
-      acc[link.linkType].push(link);
-      return acc;
-    }, {});
+    return [...links]
+      .sort((left, right) => this.collator.compare(left.title, right.title)
+        || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+      .reduce<{ [key: string]: Link[] }>((acc, link) => {
+        if (!acc[link.linkType]) {
+          acc[link.linkType] = [];
+        }
+        acc[link.linkType].push(link);
+        return acc;
+      }, {});
   }
 
   navigateTo(link: Link): void {

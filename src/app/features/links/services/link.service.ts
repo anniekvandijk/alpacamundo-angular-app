@@ -3,15 +3,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Observable, defer, of, throwError } from 'rxjs';
 import { Link } from '../models/link.model';
 import { ErrorService } from 'src/app/shared/services/error.service';
-import linksData from 'src/app/shared/seeding/links/links.mock.json';
+import { CONTENT } from 'src/generated/content-index';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LinkService {
   private errorService = inject(ErrorService);
-  private readonly linkTypes: string[] = [...new Set(linksData.map(link => link.linkType))];
-  private readonly links: Link[] = linksData;
+  private readonly links: Link[] = Object.values(CONTENT.links);
+  private readonly linkTypes: string[] = [...new Set(this.links.map(link => link.linkType))];
 
   getLinks(): Observable<Link[]> {
     return defer(() => of(structuredClone(this.links)));
@@ -19,7 +19,7 @@ export class LinkService {
 
   getLink(id: string, componentId: string): Observable<Link> {
     return defer(() => {
-      const link = this.links.find(link => link.id === id);
+      const link = Object.hasOwn(CONTENT.links, id) ? CONTENT.links[id] : undefined;
       return link ? of(structuredClone(link))
         : this.fail<Link>(componentId, 404, `Link '${id}' is niet gevonden.`);
     });

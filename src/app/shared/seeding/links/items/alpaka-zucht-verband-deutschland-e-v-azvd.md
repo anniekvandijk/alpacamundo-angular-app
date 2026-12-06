@@ -1,9 +1,9 @@
 ---
-# Technisch ID: automatisch door de skill ingevuld; daarna niet veranderen.
-id: "13"
+# ID is de slug, gelijk aan de bestandsnaam zonder .md.
+id: "alpaka-zucht-verband-deutschland-e-v-azvd"
 # Verplicht: titel op de site; links worden alfabetisch op titel gesorteerd.
 title: "Alpaka Zucht Verband Deutschland e.V. (AZVD)"
-# Verplicht: volledige HTTP(S)-URL van de website.
+# Verplicht: volledige HTTPS-URL van de website.
 url: "https://www.alpaka.info/"
 # Verplicht: kies een bestaande categorie via de add-link-skill.
 linkType: "Stamboek"

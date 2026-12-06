@@ -1,9 +1,9 @@
 ---
-# Technisch ID: automatisch door de skill ingevuld; daarna niet veranderen.
-id: "19"
+# ID is de slug, gelijk aan de bestandsnaam zonder .md.
+id: "australian-alpaca-fiber-testing-aaft"
 # Verplicht: titel op de site; links worden alfabetisch op titel gesorteerd.
 title: "Australian Alpaca Fiber Testing (AAFT)"
-# Verplicht: volledige HTTP(S)-URL van de website.
+# Verplicht: volledige HTTPS-URL van de website.
 url: "https://www.aaft.com.au/"
 # Verplicht: kies een bestaande categorie via de add-link-skill.
 linkType: "Wolanalyse"

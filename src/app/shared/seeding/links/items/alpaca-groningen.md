@@ -1,9 +1,9 @@
 ---
-# Technisch ID: automatisch door de skill ingevuld; daarna niet veranderen.
-id: "3"
+# ID is de slug, gelijk aan de bestandsnaam zonder .md.
+id: "alpaca-groningen"
 # Verplicht: titel op de site; links worden alfabetisch op titel gesorteerd.
 title: "Alpaca Groningen"
-# Verplicht: volledige HTTP(S)-URL van de website.
+# Verplicht: volledige HTTPS-URL van de website.
 url: "https://www.alpaca-groningen.nl/"
 # Verplicht: kies een bestaande categorie via de add-link-skill.
 linkType: "Fokkers"

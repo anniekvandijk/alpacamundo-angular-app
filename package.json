@@ -10,11 +10,14 @@
   "version": "1.2.3",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "build:test": "ng build --configuration test",
-    "build:prod": "ng build --configuration production",
-    "watch": "ng build --watch --configuration development",
+    "content:check": "tsc --allowJs --checkJs --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --lib ES2022 --types node scripts/content-loader.mjs scripts/build-content.mjs",
+    "content:build": "npm run content:check && node scripts/build-content.mjs",
+    "postinstall": "npm run content:build",
+    "start": "npm run content:check && node scripts/build-content.mjs serve",
+    "build": "npm run content:check && node scripts/build-content.mjs build",
+    "build:test": "npm run content:check && node scripts/build-content.mjs build --configuration test",
+    "build:prod": "npm run content:check && node scripts/build-content.mjs build --configuration production",
+    "watch": "npm run content:check && node scripts/build-content.mjs build --watch --configuration development",
     "lint": "ng lint"
   },
   "private": true,
@@ -49,7 +52,9 @@
     "@typescript-eslint/eslint-plugin": "5.62.0",
     "@typescript-eslint/parser": "5.62.0",
     "eslint": "^8.49.0",
+    "gray-matter": "^4.0.3",
     "jsonwebtoken": "^9.0.0",
+    "marked": "^18.4.0",
     "typescript": "~5.5.3"
   }
 }

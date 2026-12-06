@@ -1,9 +1,9 @@
 ---
-# Technisch ID: automatisch door de skill ingevuld; daarna niet veranderen.
-id: "12"
+# ID is de slug, gelijk aan de bestandsnaam zonder .md.
+id: "benelux-alpaca-stamboek-aab"
 # Verplicht: titel op de site; links worden alfabetisch op titel gesorteerd.
 title: "Benelux alpaca stamboek (AAB)"
-# Verplicht: volledige HTTP(S)-URL van de website.
+# Verplicht: volledige HTTPS-URL van de website.
 url: "https://www.alpaca-benelux.com/"
 # Verplicht: kies een bestaande categorie via de add-link-skill.
 linkType: "Stamboek"

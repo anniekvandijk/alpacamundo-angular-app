@@ -5,31 +5,133 @@ Angular application for Alpacamundo.eu
 ## Building
 
 Development/Local build:
-ng build --configuration=development
+`npm run build -- --configuration development`
 
 Test build:
-ng build --configuration=test
+`npm run build:test`
 
 Production build:
-ng build --configuration=production
+`npm run build:prod`
 
 ## Static links
 
-Links are imported from [links.mock.json](src/app/shared/seeding/links/links.mock.json)
-and bundled during the build. LinkService reads links and their categories from
-memory without backend requests. Link images are stored alongside the JSON in
-[shared/seeding/links](src/app/shared/seeding/links) and copied to `assets/seeding/links`
-during the build. The link page uses these local images, not blob storage.
-Links retain only `imageName`; templates construct `assets/seeding/links/<imageName>`
-without image metadata or a stored image URL.
+Each link is maintained in a Markdown file in
+[shared/seeding/links/items](src/app/shared/seeding/links/items).
+The YAML frontmatter contains the parameters; the content below it is the
+description as Markdown or existing HTML. The content loader converts it to
+HTML before Angular builds the site.
+
+| Field | Required value |
+| --- | --- |
+| `id` | Slug matching the Markdown filename without `.md`, stored as a quoted string. Use lowercase ASCII letters, numbers and single hyphens; keep it stable. |
+| `title` | Visible title; determines alphabetical ordering using Dutch collation. |
+| `url` | Complete absolute HTTPS URL. |
+| `linkType` | Category name; the skill offers the categories from the current Markdown files. |
+| `imageName` | Exact filename, including extension and case, from the images directory. |
+| Body below frontmatter | Non-empty description as Markdown or HTML. |
+
+```markdown
+---
+id: "example-alpaca-farm"
+title: "Example alpaca farm"
+url: "https://example.com/"
+linkType: "Fokkers"
+imageName: "alpacaosli.jpg"
+---
+
+A description of this website, with **Markdown formatting** if desired.
+```
+
+Save this example as `example-alpaca-farm.md`. If a slug is already in use,
+the skill reports the conflict and asks for a different name or permission
+to add the first available numeric prefix, such as `1-example-alpaca-farm`.
+
+Images are stored in
+[shared/seeding/links/images](src/app/shared/seeding/links/images) and copied to
+`assets/seeding/links` during the build. Links retain only `imageName`;
+templates construct the local image URL without image metadata.
 Images were downloaded from `https://alpacamundo.blob.core.windows.net/links/`,
 except `alpacamarkt.svg`, sourced from [AlpacaMarkt](https://alpacamarkt.nl/images/logo-wf.1dbcab6.svg).
-Edit the JSON and rebuild/redeploy to publish changes. Link and category
-management components, routes and menu entries have been removed;
-LinkService only provides read operations.
-Each link's `linkType` is a category name (`string`), not an ID/name object.
-`getLinkTypes()` returns a flat `string[]` of unique category names;
-`getLinkType()` returns a single category name.
+
+[links.mock.json](src/app/shared/seeding/links/links.mock.json) remains unchanged
+as a historical migration reference, not as an active source. Its numeric
+IDs are historical; Markdown links use filename-based slugs.
+Do not add new links to the JSON.
+
+### Shared content engine
+
+The engine consists of two Node.js ES modules:
+
+- [content-loader.mjs](scripts/content-loader.mjs): reads only Markdown entries,
+  uses `gray-matter` for YAML frontmatter and `marked` for HTML, and returns a
+  content store with a Map per collection, keyed by ID.
+- [build-content.mjs](scripts/build-content.mjs): defines the collections and
+  their validation/object construction, calls the loader once for the complete
+  store, and publishes it for Angular.
+
+Only links are registered now. To migrate another collection, add its model,
+source directory and validation/object-construction callback to `collections`
+in the build script. The loader stays the same; link-specific slug and
+image requirements are not imposed on other collections.
+There is no JSON content loader. Other mock files remain outside this pipeline
+until their content is migrated to Markdown.
+
+The build script generates the ignored
+[content-index.ts](src/generated/content-index.ts), exporting typed `CONTENT`
+records from the store. Links use the existing `Link` model, with rendered HTML
+in `body`. There are no intermediate JSON files. Never edit generated output.
+
+The production sequence is:
+
+```text
+npm run build:prod
+  -> Node build-content.mjs
+  -> loadContent(collections) once
+  -> complete ContentStore in Node memory
+  -> generate content-index.ts
+  -> Angular production build
+```
+
+### Generating and developing
+
+`npm install` / `npm ci` and the npm build commands validate and publish the
+complete store before Angular starts. `npm run content:build` performs only
+the content step. `npm run content:check` checks both Node scripts with the
+existing TypeScript compiler and JSDoc types. The engine runs on Node 20 or newer
+without a TypeScript runner.
+
+`npm start` watches entries and images while serving the site.
+`npm run watch` does the same while building in watch mode. Valid edits,
+additions and deletions rebuild the complete store automatically. Invalid edits are
+reported with their file and field and do not replace the last valid data;
+fix the source file to trigger regeneration. Invalid input during a standalone
+content build or initial build stops the command with an error. Output is
+replaced atomically and only when its contents change.
+
+Use the npm commands above. When calling `ng` directly, run
+`npm run content:build` first so the source data is up to date.
+Publishing changes requires rebuilding and deploying.
+
+The Node store exists only in the build process. Angular imports the generated
+module, not that process's memory. The browser receives already built objects
+when their JavaScript chunk loads, without fetching or parsing
+Markdown or JSON source files. The link route stays lazy loaded with the site's
+existing background preloading; link data is not added to the initial bundle.
+Node's filesystem APIs, `gray-matter` and `marked` are not imported by Angular.
+Existing HTML rendering keeps Angular's sanitization; `marked` itself does not
+sanitize HTML.
+Link and category administration has been removed. LinkService retains its
+read-only Observable API, with string values for link types.
+
+### Adding a link with Copilot
+
+Ask Copilot to add a new link to use the repository's
+[add-link skill](.github/skills/add-link/SKILL.md). It guides you through title,
+URL, an existing category, an image or image source, and a description.
+It confirms the content, derives the slug from the title and uses the
+[entry template](.github/skills/add-link/assets/link.template.md).
+The body can contain Markdown or HTML. After saving, it runs
+`npm run content:build` to validate the complete store, including the new entry.
 
 ## How To deploy manually
 Need:

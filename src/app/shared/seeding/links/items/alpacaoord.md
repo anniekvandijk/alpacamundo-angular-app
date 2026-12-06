@@ -1,9 +1,9 @@
 ---
-# Technisch ID: automatisch door de skill ingevuld; daarna niet veranderen.
-id: "2"
+# ID is de slug, gelijk aan de bestandsnaam zonder .md.
+id: "alpacaoord"
 # Verplicht: titel op de site; links worden alfabetisch op titel gesorteerd.
 title: "AlpacaOord"
-# Verplicht: volledige HTTP(S)-URL van de website.
+# Verplicht: volledige HTTPS-URL van de website.
 url: "https://www.alpacaoord.nl/"
 # Verplicht: kies een bestaande categorie via de add-link-skill.
 linkType: "Fokkers"
