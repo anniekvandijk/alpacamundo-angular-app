@@ -19,7 +19,7 @@ bijgewerkt of als bron voor categorieen of IDs worden gebruikt.
    Gebruik dezelfde gevalideerde data als de build:
 
    ```powershell
-   npm run content:images
+   npm run content:assets
    node --input-type=module -e "import { loadContent } from './scripts/content-loader.mjs'; import { collections } from './scripts/build-content.mjs'; const store = await loadContent(collections); const links = [...store.links.values()]; console.log([...new Set(links.map(link => link.linkType))].sort((a, b) => a.localeCompare(b, 'nl'))); console.log('Bestaande slugs:', [...store.links.keys()]);"
    ```
 
@@ -80,13 +80,22 @@ bijgewerkt of als bron voor categorieen of IDs worden gebruikt.
   - Gebruik dezelfde hoofdletters als het bestand. Overschrijf een bestaand
     bestand niet zonder expliciete bevestiging. Een bestaande afbeelding
     mag door meerdere links worden hergebruikt.
-  - Controleer vóór kopiëren of downloaden de gekozen bestandsnaam met
-    `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als het bestand al
+  - De controle `npm run content:assets` kijkt naar alle afbeeldingen en
+    documenten in de hele app (seeding, `src/assets`, favicon) en naar alle
+    verwijzingen in content en code.
+  - Controleer een gedownload of lokaal bronbestand vóór het plaatsen met
+    `npm run content:assets -- --file "<pad-naar-bronbestand>"` op identieke
+    inhoud. Staat een identiek bestand al in `links/images`, hergebruik dan
+    die bestandsnaam en voeg niets toe. Staat het alleen elders in de app,
+    meld dat; kopieer het dan naar `links/images`, want `imageName` kan
+    alleen naar die map verwijzen.
+  - Controleer daarnaast de gekozen bestandsnaam met
+    `npm run content:assets -- --asset "links/images/<bestandsnaam>"`. Als het bestand al
     bestaat en de preview overeenkomt met de bedoelde afbeelding, hergebruik
     het dan zonder het opnieuw toe te voegen. Als de bestaande afbeelding
     anders is, vraag om een andere bestandsnaam; overschrijf het bestand niet.
-    Bekijk de gerapporteerde linkverwijzingen en behoud de afbeelding als
-    bestaande links deze al gebruiken.
+    Bekijk de gerapporteerde verwijzingen en behoud de afbeelding als
+    bestaande content of code deze al gebruikt.
 - **body**: vraag de beschrijving of help op basis van door de gebruiker
   verstrekte informatie een beschrijving op te stellen. Laat de definitieve
   tekst bevestigen. De body staat onder de YAML-frontmatter en bestaat uit
@@ -119,7 +128,7 @@ bijgewerkt of als bron voor categorieen of IDs worden gebruikt.
    aanhalingstekens, dubbele punten en speciale tekens. Gebruik geen
    placeholderwaarden in de opgeslagen entry en voeg geen `order` toe.
 5. Voer vlak voor het plaatsen van een nieuwe afbeelding de gerichte
-   `content:images`-controle opnieuw uit. Hergebruik een passende bestaande
+   `content:assets`-controle opnieuw uit. Hergebruik een passende bestaande
    afbeelding; kopieer of download alleen als de bestandsnaam ontbreekt.
    Maak daarna de entry in `items`. Behoud de toelichting bij de velden uit
    de template.

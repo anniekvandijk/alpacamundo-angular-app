@@ -10,9 +10,9 @@
   "version": "1.2.3",
   "scripts": {
     "ng": "ng",
-    "content:check": "tsc --allowJs --checkJs --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --lib ES2022 --types node scripts/content-loader.mjs scripts/build-content.mjs scripts/check-seeding-images.mjs",
+    "content:check": "tsc --allowJs --checkJs --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --lib ES2022 --types node scripts/content-loader.mjs scripts/build-content.mjs scripts/check-asset-usage.mjs",
     "content:build": "npm run content:check && node scripts/build-content.mjs",
-    "content:images": "node scripts/check-seeding-images.mjs",
+    "content:assets": "node scripts/check-asset-usage.mjs",
     "postinstall": "npm run content:build",
     "start": "npm run content:check && node scripts/build-content.mjs serve",
     "build": "npm run content:check && node scripts/build-content.mjs build",

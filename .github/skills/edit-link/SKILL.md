@@ -17,7 +17,7 @@ historische controle; gebruik of wijzig het niet. Wijzig
    data als de build en bekijk welke links iedere afbeelding gebruiken:
 
    ```powershell
-   npm run content:images
+   npm run content:assets
    node --input-type=module -e "import { loadContent } from './scripts/content-loader.mjs'; import { collections } from './scripts/build-content.mjs'; const store = await loadContent(collections); const links = [...store.links.values()]; console.log(links.map(({ id, title, url }) => ({ id, title, url }))); console.log('Categorieen:', [...new Set(links.map(link => link.linkType))].sort((a, b) => a.localeCompare(b, 'nl')));"
    ```
 
@@ -67,8 +67,15 @@ historische controle; gebruik of wijzig het niet. Wijzig
   - Bewaar alleen de exacte bestandsnaam met passende extensie en
     hoofdletters. Plaats nieuwe afbeeldingen in `images`; overschrijf een
     bestaand bestand niet zonder expliciete bevestiging.
+  - `npm run content:assets` controleert alle afbeeldingen en documenten in
+    de hele app (seeding, `src/assets`, favicon) en alle verwijzingen in
+    content en code. Controleer een nieuw bronbestand eerst met
+    `npm run content:assets -- --file "<pad-naar-bronbestand>"`. Staat een
+    identiek bestand al in `links/images`, hergebruik die bestandsnaam en
+    voeg niets toe; staat het alleen elders, meld dat en kopieer het naar
+    `links/images`, omdat `imageName` alleen naar die map kan verwijzen.
   - Controleer vóór het toevoegen of kiezen van een nieuwe bestandsnaam
-    `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als het bestand
+    `npm run content:assets -- --asset "links/images/<bestandsnaam>"`. Als het bestand
     al bestaat en de preview overeenkomt met de gewenste afbeelding,
     hergebruik het zonder opnieuw te downloaden of te kopiëren. Is het een
     andere afbeelding, vraag dan om een andere bestandsnaam en overschrijf
@@ -91,8 +98,8 @@ bevestiging en alleen nadat de gewijzigde entry succesvol is opgeslagen en
 `npm run content:build` slaagt.
 
 - Controleer vóór de wijziging de oude en nieuwe bestandsnaam met
-  `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als andere link-ID's
-  de oude afbeelding gebruiken, behoud die afbeelding ook als verwijdering
+  `npm run content:assets -- --asset "links/images/<bestandsnaam>"`. Als andere
+  content of code de oude afbeelding gebruikt, behoud die afbeelding ook als verwijdering
   is bevestigd. Als de gekozen nieuwe afbeelding al bestaat en overeenkomt,
   hergebruik die; voeg hem niet opnieuw toe.
 - Controleer of de oude afbeelding door een andere bestaande link wordt
@@ -133,7 +140,7 @@ daarna `2-alpaca-osli`. Overschrijf nooit een andere entry.
    aan; bij een conflict of schrijffout behoud je het oorspronkelijke bestand
    en meld je de fout. Verwijder het oude bestand pas nadat de nieuwe entry
    succesvol is geschreven. Als de oude afbeelding verwijderd mag worden,
-   voer na een geslaagde build de gerichte `content:images`-controle opnieuw
+   voer na een geslaagde build de gerichte `content:assets`-controle opnieuw
    uit en verwijder haar alleen als geen enkele resterende link ernaar
    verwijst. Overschrijf geen andere entry.
 4. Voer `npm run content:build` uit. Meld validatiefouten met bestand en veld
