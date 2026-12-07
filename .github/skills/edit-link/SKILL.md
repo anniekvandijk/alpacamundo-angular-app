@@ -68,7 +68,7 @@ historische controle; gebruik of wijzig het niet. Wijzig
     hoofdletters. Plaats nieuwe afbeeldingen in `images`; overschrijf een
     bestaand bestand niet zonder expliciete bevestiging.
   - Controleer vóór het toevoegen of kiezen van een nieuwe bestandsnaam
-    `npm run content:images -- --image "<bestandsnaam>"`. Als het bestand
+    `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als het bestand
     al bestaat en de preview overeenkomt met de gewenste afbeelding,
     hergebruik het zonder opnieuw te downloaden of te kopiëren. Is het een
     andere afbeelding, vraag dan om een andere bestandsnaam en overschrijf
@@ -91,7 +91,7 @@ bevestiging en alleen nadat de gewijzigde entry succesvol is opgeslagen en
 `npm run content:build` slaagt.
 
 - Controleer vóór de wijziging de oude en nieuwe bestandsnaam met
-  `npm run content:images -- --image "<bestandsnaam>"`. Als andere link-ID's
+  `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als andere link-ID's
   de oude afbeelding gebruiken, behoud die afbeelding ook als verwijdering
   is bevestigd. Als de gekozen nieuwe afbeelding al bestaat en overeenkomt,
   hergebruik die; voeg hem niet opnieuw toe.

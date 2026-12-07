@@ -32,6 +32,16 @@
                 "input": "src/app/shared/seeding/links/images",
                 "output": "assets/seeding/links",
                 "ignore": ["**/*.json"]
+              },
+              {
+                "glob": "**/*",
+                "input": "src/app/shared/seeding/infopages/images",
+                "output": "assets/seeding/infopages/images"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/app/shared/seeding/infopages/documents",
+                "output": "assets/seeding/infopages/documents"
               }
             ],
             "styles": [

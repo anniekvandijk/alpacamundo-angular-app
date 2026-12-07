@@ -7,13 +7,20 @@ import { spawn } from 'node:child_process';
 import { ContentValidationError, errorMessage, loadContent } from './content-loader.mjs';
 
 /** @typedef {import('../src/app/features/links/models/link.model.js').Link} Link */
+/** @typedef {import('../src/app/features/infopages/models/infopage.model.js').Infopage} Infopage */
 /** @typedef {import('./content-loader.mjs').MarkdownEntry} MarkdownEntry */
 
 const projectDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const linksDirectory = path.join(projectDirectory, 'src', 'app', 'shared', 'seeding', 'links');
 const imagesDirectory = path.join(linksDirectory, 'images');
+const infopagesDirectory = path.join(projectDirectory, 'src', 'app', 'shared', 'seeding', 'infopages');
+const infopageImagesDirectory = path.join(infopagesDirectory, 'images');
+const infopageDocumentsDirectory = path.join(infopagesDirectory, 'documents');
 const outputFile = path.join(projectDirectory, 'src', 'generated', 'content-index.ts');
 const linkFields = ['id', 'title', 'url', 'linkType', 'imageName'];
+const infopageFields = ['id', 'categories', 'created', 'tags', 'title', 'changed'];
+const infopageImagesPrefix = 'assets/seeding/infopages/images/';
+const infopageDocumentsPrefix = 'assets/seeding/infopages/documents/';
 
 /** @param {unknown} value @returns {value is Record<string, unknown>} */
 function isMetadata(value) {
@@ -88,7 +95,120 @@ async function createLink({ file, metadata, body, html }, images) {
   return { id, title, url, linkType, imageName, body: html };
 }
 
-/** @type {{ links: import('./content-loader.mjs').Collection<Link> }} */
+/**
+ * @param {unknown} value
+ * @param {string} field
+ * @param {string} file
+ * @returns {string[]}
+ */
+function requiredStringArray(value, field, file) {
+  if (!Array.isArray(value) || value.some(item => typeof item !== 'string')) {
+    throw new ContentValidationError(file, field, 'verwacht een lijst met tekstwaarden');
+  }
+  return value;
+}
+
+/**
+ * @param {unknown} value
+ * @param {string} field
+ * @param {string} file
+ * @returns {string[] | null}
+ */
+function nullableStringArray(value, field, file) {
+  return value === null ? null : requiredStringArray(value, field, file);
+}
+
+/**
+ * @param {string} body
+ * @param {string} file
+ * @param {Set<string>} images
+ * @param {Set<string>} documents
+ */
+async function validateLocalInfopageAssets(body, file, images, documents) {
+  for (const match of body.matchAll(/\b(src|href)\s*=\s*(["'])(.*?)\2/gi)) {
+    const attribute = match[1]?.toLowerCase();
+    const value = match[3];
+    if (!attribute || value === undefined) continue;
+    const asset = attribute === 'src' && value.startsWith(infopageImagesPrefix)
+      ? {
+        directory: infopageImagesDirectory,
+        names: images,
+        name: value.slice(infopageImagesPrefix.length),
+        field: 'images'
+      }
+      : attribute === 'href' && value.startsWith(infopageDocumentsPrefix)
+        ? {
+          directory: infopageDocumentsDirectory,
+          names: documents,
+          name: value.slice(infopageDocumentsPrefix.length),
+          field: 'documents'
+        }
+        : undefined;
+    if (!asset) continue;
+    if (!asset.name || /[\\/]/.test(asset.name) || !asset.names.has(asset.name)) {
+      throw new ContentValidationError(file, 'body',
+        `verwijst naar een ontbrekend bestand in ${asset.field}: ${value}`);
+    }
+    let stat;
+    try {
+      stat = await fs.stat(path.join(asset.directory, asset.name));
+    } catch (error) {
+      throw new ContentValidationError(file, 'body', errorMessage(error), error);
+    }
+    if (!stat.isFile() || stat.size === 0) {
+      throw new ContentValidationError(file, 'body', `het lokale bestand is leeg of geen bestand: ${value}`);
+    }
+  }
+}
+
+/**
+ * @param {MarkdownEntry} entry
+ * @param {Set<string>} images
+ * @param {Set<string>} documents
+ * @returns {Promise<Infopage>}
+ */
+async function createInfopage({ file, metadata, body, html }, images, documents) {
+  if (!isMetadata(metadata)) {
+    throw new ContentValidationError(file, 'frontmatter', 'verwacht een object met de verplichte velden');
+  }
+  for (const field of Object.keys(metadata)) {
+    if (!infopageFields.includes(field)) {
+      throw new ContentValidationError(file, field, 'onbekend infopageveld');
+    }
+  }
+  const id = requiredString(metadata, 'id', file);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+    throw new ContentValidationError(file, 'id', 'verwacht een slug met kleine letters, cijfers en enkele koppeltekens');
+  }
+  if (id !== path.basename(file, '.md')) {
+    throw new ContentValidationError(file, 'id', 'de slug moet gelijk zijn aan de bestandsnaam zonder .md');
+  }
+  const title = requiredString(metadata, 'title', file);
+  const categories = requiredStringArray(metadata.categories, 'categories', file);
+  const created = requiredString(metadata, 'created', file);
+  const tags = nullableStringArray(metadata.tags, 'tags', file);
+  const changed = requiredString(metadata, 'changed', file);
+  if (!body.trim()) {
+    throw new ContentValidationError(file, 'body', 'verplicht, voeg HTML of Markdown onder de frontmatter toe');
+  }
+  await validateLocalInfopageAssets(body, file, images, documents);
+  return { id, title, categories, created, tags, changed, body: html };
+}
+
+/** @param {string} directory @param {string} field */
+async function readAssetNames(directory, field) {
+  try {
+    return new Set((await fs.readdir(directory, { withFileTypes: true }))
+      .filter(file => file.isFile()).map(file => file.name));
+  } catch (error) {
+    throw new ContentValidationError(directory, field, errorMessage(error), error);
+  }
+}
+
+/** @type {{
+ *   links: import('./content-loader.mjs').Collection<Link>,
+ *   infopages: import('./content-loader.mjs').Collection<Infopage>
+ * }} */
 export const collections = {
   links: {
     directory: path.join(linksDirectory, 'items'),
@@ -105,6 +225,16 @@ export const collections = {
       }
       return entry => createLink(entry, images);
     }
+  },
+  infopages: {
+    directory: path.join(infopagesDirectory, 'items'),
+    model: { name: 'Infopage', from: 'src/app/features/infopages/models/infopage.model' },
+    watchDirectories: [infopageImagesDirectory, infopageDocumentsDirectory],
+    async prepare() {
+      const images = await readAssetNames(infopageImagesDirectory, 'images');
+      const documents = await readAssetNames(infopageDocumentsDirectory, 'documents');
+      return entry => createInfopage(entry, images, documents);
+    }
   }
 };
 
@@ -115,6 +245,19 @@ export const collections = {
 export async function buildContent(definitions = collections, destination = outputFile) {
   const store = await loadContent(definitions);
   const names = Object.keys(definitions).sort();
+  /** @type {Map<string, string>} */
+  const ids = new Map();
+  for (const name of names) {
+    for (const id of store[name].keys()) {
+      const normalizedId = id.toLowerCase();
+      const file = path.join(definitions[name].directory, `${id}.md`);
+      const previous = ids.get(normalizedId);
+      if (previous) {
+        throw new ContentValidationError(file, 'id', `ID ${id} bestaat ook in ${previous}`);
+      }
+      ids.set(normalizedId, file);
+    }
+  }
   const imports = [...new Set(names.map(name => {
     const model = definitions[name].model;
     return `import type { ${model.name} } from ${JSON.stringify(model.from)};`;

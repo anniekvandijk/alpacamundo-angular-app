@@ -42,7 +42,7 @@ Toon direct na de samenvatting één `ask_user`-formulier met één keuzeveld:
 Acceptatie van het formulier bevestigt de gekozen verwijdering, ook als de
 standaardkeuze ongewijzigd blijft. Voeg geen apart bevestigingsveld of
 vervolgvraag toe. Voer vóór het formulier
-`npm run content:images -- --image "<imageName>"` uit en gebruik de
+`npm run content:images -- --image "links/images/<imageName>"` uit en gebruik de
 gerapporteerde verwijzingen om de afbeeldingkeuze uit te leggen. Als andere
 link-ID's dezelfde afbeelding gebruiken, bied dan uitsluitend linkverwijdering
 aan en meld dat de gedeelde afbeelding behouden blijft. Verwijder niets als
@@ -70,7 +70,7 @@ of dezelfde `imageName` door andere bestaande links wordt gebruikt:
    en veld. Als generatie faalt, herstel alleen de verwijdering of meld het
    probleem; geef geen succesmelding zolang de build faalt.
 5. Verwijder pas na een succesvolle build de bevestigde afbeelding. Voer
-   direct daarvoor `npm run content:images -- --image "<imageName>"` opnieuw
+   direct daarvoor `npm run content:images -- --image "links/images/<imageName>"` opnieuw
    uit; verwijder haar alleen als het bestand bestaat en geen resterende link
    ernaar verwijst. Als de controle nog verwijzingen toont, behoud de
    afbeelding en meld welke links haar nog gebruiken.

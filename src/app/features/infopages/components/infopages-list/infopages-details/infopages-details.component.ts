@@ -6,7 +6,6 @@ import { InfopagesService } from 'src/app/features/infopages/services/infopages.
 import { DomSanitizer } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { HttploaderComponent } from 'src/app/shared/components/pageloader/httploader.component';
-import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-infopages-details',
@@ -24,7 +23,6 @@ export class InfopagesDetailsComponent implements OnInit{
   private route = inject(ActivatedRoute);
   private sanitizer = inject(DomSanitizer);
   infopage$!: Observable<Infopage>;
-  infopageImagesUrl! : string;
 
   ngOnInit(): void {
     this.infopage$ = this.route.params.pipe(
@@ -32,7 +30,6 @@ export class InfopagesDetailsComponent implements OnInit{
           return this.infopagesService.getInfopage(params['id'], this.componentId)
         })
       )
-    this.infopageImagesUrl = environment.storageUrls.infopageImagesUrl;
     }
 
   getSafeHtml(html: string) {

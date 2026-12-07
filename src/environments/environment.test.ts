@@ -12,7 +12,6 @@ export const environment = {
     storageUrls: {
       linkImagesUrl: 'https://alpacamundo.blob.core.windows.net/links-test/',
       staticPageImagesUrl: '',
-      infopageImagesUrl: 'https://alpacamundo.blob.core.windows.net/infopages-images-test/',
       alpacaImagesUrl: 'https://alpacamundo.blob.core.windows.net/alpaca-images-test/',
       alpacaMainImageUrl: 'https://alpacamundo.blob.core.windows.net/alpaca-images-test/',
       alpacaPedigreeUrl: 'https://alpacamundo.blob.core.windows.net/alpaca-pedigree-test/',

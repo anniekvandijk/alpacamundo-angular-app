@@ -81,7 +81,7 @@ bijgewerkt of als bron voor categorieen of IDs worden gebruikt.
     bestand niet zonder expliciete bevestiging. Een bestaande afbeelding
     mag door meerdere links worden hergebruikt.
   - Controleer vóór kopiëren of downloaden de gekozen bestandsnaam met
-    `npm run content:images -- --image "<bestandsnaam>"`. Als het bestand al
+    `npm run content:images -- --image "links/images/<bestandsnaam>"`. Als het bestand al
     bestaat en de preview overeenkomt met de bedoelde afbeelding, hergebruik
     het dan zonder het opnieuw toe te voegen. Als de bestaande afbeelding
     anders is, vraag om een andere bestandsnaam; overschrijf het bestand niet.
