@@ -2,11 +2,11 @@
 
 > **Purpose:** Define, review, and verify a feature before implementation.
 >
-> - **Status:** READY FOR PLAN REVIEW
+> - **Status:** IN PROGRESS
 > - **Feature ID:** FEAT-move-files
 > - **Created:** 2026-12-16
 > - **Author:** User with OpenAI GPT (gpt-6-luna; user-confirmed)
-> - **Reviewer:** Pending
+> - **Reviewer:** Google Gemini (`gemini-4-neon`; verified by the runtime)
 
 <!--
 Status flow: DRAFT → SPECIFIED → READY FOR PLAN REVIEW → PLAN APPROVED →
@@ -121,9 +121,9 @@ Blocking questions must be resolved before implementation. -->
 <!-- Owner: plan-feature-request -->
 
 **Proposed solution**
-First run a go/no-go spike for nested skill discovery (ASM-001). Then, on a new branch `feature/move-files`, move the eleven skill directories with `git mv` into `general/` and `project-specific/`, and move the template into `general/add-feature-request/assets/`. The `Template` row in `add-feature-request` becomes `assets/implementation-plan-template.md`, a path inside the skill's own directory, as the VS Code Agent Skills reference describes. Add `general/README.md` with a `Version: 1.0.0` line and update only the four affected links in the project README.
+First run a go/no-go spike for nested skill discovery (ASM-001). Then, on a new branch `feature/move-files`, move the eleven skill directories with `git mv` into `general/` and `project-specific/`, and move the template into `general/add-feature-request/assets/`. The `Template` row in `add-feature-request` becomes the Markdown link `[assets/implementation-plan-template.md](./assets/implementation-plan-template.md)`, a path inside the skill's own directory, as the VS Code Agent Skills reference describes. Add `general/README.md` with a `Version: 1.0.0` line and update only the four affected links in the project README.
 
-- Fact: the workflow skills, `docs/`, and `README.md` are tracked since commit `316f430`. Today's workflow changes are uncommitted: the five workflow `SKILL.md` files, `README.md`, the template, and this document (`git status --short`). They must be committed first, so that `git diff updating-and-cleaning -- README.md` (AC-006) shows only this feature's link changes.
+- Fact: the workflow skills, `README.md`, the template, and this document up to `READY FOR PLAN REVIEW` are committed on `updating-and-cleaning` (commit `c1b1ba3`); `README.md` is clean for the AC-006 diff.
 - Fact: the only references to moved paths are the `Template` row in `.github/skills/add-feature-request/SKILL.md` (line 14) and four links in `README.md` (lines 19, 150, 153, 160).
 - Fact: the link and infopage skills reference their templates relatively (`assets/link.template.md`, `assets/infopage.template.md`) and the repository by root-relative paths (`scripts/`, `src/`), so moving their directories does not break them.
 - Fact: no build script references `.github/` or `docs/`, and `.dockerignore` excludes both (lines 5 and 16); the application build is not affected.
@@ -155,11 +155,11 @@ First run a go/no-go spike for nested skill discovery (ASM-001). Then, on a new 
 <!-- Owner: plan-feature-request; build-feature-request ticks tasks.
 Tasks are small, independently verifiable, and linked to requirements. -->
 
-- [ ] **TASK-001:** Go/no-go spike: in a disposable repository, recreate the nested layout (`.github/skills/general/<skill>/SKILL.md` and `.github/skills/project-specific/<skill>/SKILL.md`) and confirm that all eleven skills appear in VS Code. On failure, stop and return the request to `DRAFT`.
+- [ ] **TASK-001:** Go/no-go spike: in a disposable repository in `$env:TEMP\move-files-spike`, outside this repository, recreate the nested layout (`.github/skills/general/<skill>/SKILL.md` and `.github/skills/project-specific/<skill>/SKILL.md`) and confirm that all eleven skills appear in VS Code. Remove the spike repository afterwards. On failure, stop and return the request to `DRAFT`.
   - Requirements: REQ-003
   - Component: disposable test repository
   - Verification: TEST-003 (spike)
-- [ ] **TASK-002:** On `updating-and-cleaning`, commit all uncommitted workflow changes (the five workflow `SKILL.md` files, `README.md`, the template, and this document), then create branch `feature/move-files`.
+- [ ] **TASK-002:** On `updating-and-cleaning`, commit any remaining plan-review and approval updates to this document, verify that `git status --short` is clean, then create branch `feature/move-files`.
   - Requirements: REQ-006
   - Component: repository
   - Verification: `git status --short` is clean
@@ -171,7 +171,7 @@ Tasks are small, independently verifiable, and linked to requirements. -->
   - Requirements: REQ-002
   - Component: `.github/skills/`
   - Verification: TEST-002
-- [ ] **TASK-005:** `git mv` `docs/features/implementation-plan-template.md` to `.github/skills/general/add-feature-request/assets/implementation-plan-template.md`, and change the `Template` row in `add-feature-request` to `assets/implementation-plan-template.md`.
+- [ ] **TASK-005:** `git mv` `docs/features/implementation-plan-template.md` to `.github/skills/general/add-feature-request/assets/implementation-plan-template.md`, and change the `Template` row in `add-feature-request` to `[assets/implementation-plan-template.md](./assets/implementation-plan-template.md)`.
   - Requirements: REQ-004, REQ-007, REQ-008
   - Component: `general/add-feature-request/`
   - Verification: TEST-004
@@ -285,48 +285,42 @@ TASK-002 and TASK-011 apply to all requirements.
 ## 9. Independent AI Review
 
 <!-- Owner: review-feature-plan. The reviewer is from a different model
-family than the Specification AI and does not modify files.
-Superseded: the request returned to DRAFT on 2026-12-17; a new review is
-required after re-planning. -->
+family than the Specification AI and does not modify files. The first review
+(superseded when the request returned to DRAFT) is summarized in §13. -->
 
 - [x] Requirements are clear and unambiguous.
 - [x] No functional gaps identified.
-- [x] Technical approach is appropriate. (Concern resolved: stale git-state facts corrected.)
+- [x] Technical approach is appropriate. (Concern resolved: stale git fact corrected; `Template` row made a relative link.)
 - [x] Alternatives have been considered.
 - [x] Assumptions are documented.
-- [x] Dependencies are identified. (Concern: runtime dependencies such as VS Code discovery, model availability, and human availability for TASK-001 and TASK-010 are implicit in §3 and §5.)
-- [x] Tasks are sufficiently detailed. (Concern resolved: TASK-002, TASK-008, and TASK-009 revised.)
+- [x] Dependencies are identified.
+- [x] Tasks are sufficiently detailed. (Concern resolved: TASK-001 and TASK-002 revised.)
 - [x] Acceptance criteria are measurable.
-- [x] Testing strategy provides sufficient coverage. (Concern resolved: rerun column added to §7.)
-- [x] Traceability is complete. (Concern resolved: TASK-011 noted in §8.)
-- [x] Security and regression risks are addressed. (Concern resolved: Copilot CLI risk noted in §4.)
+- [x] Testing strategy provides sufficient coverage.
+- [x] Traceability is complete.
+- [x] Security and regression risks are addressed.
 
 **Review result:** APPROVED WITH CONDITIONS
 
 **Review findings:**
-1. Major: §4 fact 1 and TASK-002 were stale; commit `316f430` already tracks the workflow skills, `docs/`, and `README.md` (`git log`, `git status --short`).
-2. Major: TEST-003 and the TEST-007 workflow run are interactive and cannot be rerun by the read-only code reviewer (`review-feature-code/SKILL.md`, §11 Definition of Done).
-3. Major: TASK-009 did not run TEST-008.
-4. Minor: TASK-008 allowed old paths only in the decision log, but they also appear in §4–§7 of this document.
-5. Minor: TASK-001 verifies nested discovery in VS Code only; other harnesses such as the Copilot CLI may differ (uncertain; not documented).
-6. Minor: TASK-011 was missing from §8.
-- Strongest reason the plan might fail: nested skill discovery (`.github/skills/<group>/<skill>/SKILL.md`) is not documented by the VS Code Agent Skills reference or the agentskills.io specification; if it fails, TASK-001 stops the build and the request returns to `DRAFT` (Q-001).
+1. Major: §4 fact 1 and TASK-002 were stale; commit `c1b1ba3` already contains all workflow changes, and `git status --short` was clean.
+2. Minor: the planned `Template` row `assets/implementation-plan-template.md` could be read as repository-root-relative; the VS Code Agent Skills reference recommends Markdown links relative to `SKILL.md`, as `add-link/SKILL.md:11` and `add-infopage/SKILL.md:12` already do.
+3. Minor: TASK-001 did not specify a location outside the repository or cleanup for the spike repository.
+- Strongest reason the plan might fail: nested skill discovery (`.github/skills/<group>/<skill>/SKILL.md`) is not documented; if it fails, TASK-001 stops the build and the request returns to `DRAFT` (Q-001).
 
 **Plan author's response:**
-The original planning session (Anthropic Claude, `claude-opus-5.5`; verified) responded. It verified finding 1 with `git log` (commit `316f430`, 2026-12-17 12:19) and accepted findings 1–4 and 6 in full and finding 5 in part (risk noted in §4; CLI test only if the user uses the CLI).
+The original planning session (Anthropic Claude, `claude-opus-5.5`; verified) responded. It accepted all three findings; finding 1 matches commit `c1b1ba3` (2026-12-17 13:11), made after the plan was written.
 
 **Conditions and user decisions:**
-- Condition 1 (findings 1): update §4 fact 1 and TASK-002 to the actual git state; drop the untracked-files risk. User decision 2026-12-17: resolve in the plan now. Done.
-- Condition 2 (findings 3, 4): TASK-009 runs TEST-008; TASK-008 allows old paths anywhere in this document. User decision 2026-12-17: resolve in the plan now. Done.
-- Condition 3 (findings 2, 6): add a "Rerun by code reviewer" column to §7 with human-observed evidence for TEST-003 and the TEST-007 run; disposable repository in `$env:TEMP\move-files-portability`, removed afterwards; note TASK-011 in §8. User decision 2026-12-17: resolve in the plan now. Done.
-- Finding 5 (not a condition): risk noted in §4; the user does not use the Copilot CLI yet.
+- Condition 1 (finding 1): update §4 fact 1 and TASK-002 to the actual git state. User decision 2026-12-17: approved; resolved in the plan.
+- Findings 2 and 3 (not conditions): `Template` row as a relative Markdown link (§4, TASK-005); spike repository in `$env:TEMP\move-files-spike`, removed afterwards (TASK-001). User decision 2026-12-17: include; resolved in the plan.
 ## 10. Implementation & Verification
 
 <!-- Owner: build-feature-request -->
 
 **Implementation**
 
-- [ ] Implementation started (requires approval).
+- [x] Implementation started (requires approval).
 - [ ] All tasks completed.
 - [ ] No unrelated changes introduced.
 
@@ -385,8 +379,8 @@ user-reported. -->
 | Role | Name / Agent | Decision | Date |
 | --- | --- | --- | --- |
 | Specification AI | Anthropic Claude (`claude-opus-5.5`; verified by the runtime) | Plan agreed by the user | 2026-12-17 |
-| Review AI | [Model family] | [Decision] | [Date] |
-| Human reviewer | [Name] | [Decision] | [Date] |
+| Review AI | Google Gemini (`gemini-4-neon`; verified by the runtime) | APPROVED WITH CONDITIONS; condition resolved in the plan | 2026-12-17 |
+| Human reviewer | User (@anniekvandijk-gt) | Approved the condition and building | 2026-12-17 |
 | Implementation AI | [Model family] | [Decision] | [Date] |
 | Code Review AI | [Model family] | [Decision] | [Date] |
 
@@ -415,3 +409,5 @@ decision, and change to an agreed section. Newest last. -->
 - 2026-12-17 — add-feature-request — Workflow change: §1 gained "Premise check" and "Approach options". At the user's request, the specification is redone: status `PLAN APPROVED` → `DRAFT`. The earlier plan review (§9) is superseded, and the Specification AI, Review AI, and Human reviewer approvals are reset; planning and plan review must be redone.
 - 2026-12-17 — add-feature-request — Premise check recorded; Q-002 to Q-004 answered; direction confirmed. Approach chosen: conventional plus a version marker. REQ-005 and AC-005 extended with the version line. The user explicitly agreed to §1, §2, and §6. Status `DRAFT` → `SPECIFIED`.
 - 2026-12-17 — plan-feature-request — Plan revised for the version marker (TASK-006, TEST-005), the not-chosen ambitious option (§4), and the current git state (§4, TASK-002). The user gave permission for the TASK-002 commit on `updating-and-cleaning` and agreed to the plan. Status `SPECIFIED` → `READY FOR PLAN REVIEW`.
+- 2026-12-17 — review-feature-plan — Second independent review by Google Gemini (`gemini-4-neon`): APPROVED WITH CONDITIONS, three findings. The plan author (original planning session, `claude-opus-5.5`) accepted all. The user approved condition 1 and findings 2 and 3, which are resolved in §4 and §5, and approved building. Status `READY FOR PLAN REVIEW` → `PLAN APPROVED`.
+- 2026-12-17 — build-feature-request — The user confirmed the build scope (TASK-001 to TASK-011). Status `PLAN APPROVED` → `IN PROGRESS`. Implementation model: Anthropic Claude (`claude-opus-5.5`; verified).
