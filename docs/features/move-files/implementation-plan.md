@@ -2,7 +2,7 @@
 
 > **Purpose:** Define, review, and verify a feature before implementation.
 >
-> - **Status:** READY FOR PR
+> - **Status:** PR OPENED
 > - **Feature ID:** FEAT-move-files
 > - **Created:** 2026-12-16
 > - **Author:** User with OpenAI GPT (gpt-6-luna; user-confirmed)
@@ -594,9 +594,9 @@ re-review result for every remark marked "fix". -->
 
 **Fix rounds:** 1 (at most two automatic rounds)
 
-**Final status:** READY FOR PR
+**Final status:** PR OPENED
 
-**Pull request:** [Link, once opened]
+**Pull request:** [#38](https://github.com/anniekvandijk/alpacamundo-angular-app/pull/38), opened by the user on 2026-12-17 (title "Feature/move files"; proposed: `Move files (FEAT-move-files)`).
 ## 12. Approval
 
 <!-- Each skill fills its own row. Model families are marked verified or
@@ -661,3 +661,4 @@ decision, and change to an agreed section. Newest last. -->
 - 2026-12-17 — review-feature-code — The user approved the same pull request proposal ("again, and open PR"), including pushing the 2 base commits `c1b1ba3` and `bb304b1`.
 - 2026-12-17 — review-feature-code — Pull request not opened: `git push origin updating-and-cleaning` failed with HTTP 403 ("Permission to anniekvandijk/alpacamundo-angular-app.git denied to anniekvandijk-gt"). Nothing was pushed; the feature branch push and the pull request were not attempted. Status stays `READY FOR PR` (ASM-003 did not hold).
 - 2026-12-17 — review-feature-code — The user pushed `updating-and-cleaning` (`bb304b1`) and `feature/move-files` (`a96fd78`) from their own terminal as `anniekvandijk`. Opening the pull request with the agent's GitHub tool failed: the token lacks the `read:user` or `user:email` scope; no pull request exists. Status stays `READY FOR PR`; the user opens the pull request manually.
+- 2026-12-17 — review-feature-code — The user opened pull request #38 (https://github.com/anniekvandijk/alpacamundo-angular-app/pull/38), `feature/move-files` → `updating-and-cleaning`, 19 files; its title is "Feature/move files" instead of the proposed `Move files (FEAT-move-files)`. Link recorded in §11. Status `READY FOR PR` → `PR OPENED`. The final commit must be pushed by the user (the agent's push credentials lack write access).
