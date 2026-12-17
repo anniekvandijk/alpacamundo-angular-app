@@ -13,6 +13,27 @@ Test build:
 Production build:
 `npm run build:prod`
 
+## Feature requests
+
+Each feature has one document, `docs/features/<feature-name>/implementation-plan.md`,
+based on the [implementation plan template](docs/features/implementation-plan-template.md).
+Five skills each fill their own sections, and the user confirms every status
+change:
+
+| Step | Skill | Fills | Status |
+| --- | --- | --- | --- |
+| 1 | `add-feature-request` | Models, objective, requirements, assumptions and questions, acceptance criteria | `DRAFT` → `SPECIFIED` |
+| 2 | `plan-feature-request` | Technical approach, tasks, testing strategy, traceability | → `PLANNED` |
+| 3 | `review-feature-plan` | Independent plan review by a different model family, user approval | → `APPROVED` or `REJECTED` |
+| 4 | `build-feature-request` | Implementation and verification with evidence | → `IN PROGRESS` → `READY FOR REVIEW` |
+| 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; pull request | → `READY FOR PR` or `CHANGES REQUESTED` |
+
+A change to the objective, requirements, or acceptance criteria after
+`SPECIFIED` returns the status to `DRAFT`. A pull request is opened only after
+the code review approves it and the document is complete. The models per step
+are agreed once at the start of the workflow and recorded in the document;
+later steps use them without asking again.
+
 ## Static links
 
 Each link is maintained in a Markdown file in

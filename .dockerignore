@@ -2,6 +2,7 @@
 **/.dockerignore
 **/.env
 **/.git
+**/.github
 **/.gitignore
 **/.project
 **/.settings
@@ -12,6 +13,7 @@
 **/*.dbmdl
 **/*.jfm
 **/charts
+**/docs
 **/docker-compose*
 **/compose*
 **/Dockerfile*
@@ -19,6 +21,7 @@
 **/npm-debug.log
 **/obj
 **/secrets.dev.yaml
+**/scripts
 **/values.dev.yaml
 LICENSE
 README.md
