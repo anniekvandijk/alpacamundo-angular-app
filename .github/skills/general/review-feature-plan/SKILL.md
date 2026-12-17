@@ -50,9 +50,9 @@ anything.
    "Resolved in" (`plan-feature-request` with the section, or
    `add-feature-request` if §1, §2, or §6 change), then resume the workflow:
    - All accepted: continue at step 7, then step 8.
-   - Any fix: keep `PLAN APPROVED WITH REMARKS`, log it, and refer the user to
-     `plan-feature-request`, or to `add-feature-request` if §1, §2, or §6
-     change. The revised plan goes through plan review again.
+   - Any fix: keep `PLAN APPROVED WITH REMARKS`, log it, complete step 7, and
+     refer the user to `plan-feature-request`, or to `add-feature-request` if
+     §1, §2, or §6 change. The revised plan goes through plan review again.
 
 ## Record
 
