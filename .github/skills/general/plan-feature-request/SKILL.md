@@ -12,13 +12,15 @@ code review. Follow the shared rules in `add-feature-request`.
 | --- | --- |
 | Document | `docs/features/<feature-name>/implementation-plan.md` |
 | Owns | §4 Technical Approach, §5 Tasks, §6 verification lines, §7 Testing Strategy, §8 Traceability, §12 Specification AI row; may add technical items to §3 |
-| Status | `SPECIFIED` or `PLAN REJECTED` → `READY FOR PLAN REVIEW` |
+| Status | `SPECIFIED`, `PLAN REJECTED`, or `PLAN APPROVED WITH REMARKS` → `READY FOR PLAN REVIEW` |
 
 Stop and refer the user to `add-feature-request` if the status is not
-`SPECIFIED` or `PLAN REJECTED`, if §2 or §6 is empty, or if a blocking question is
-open. Do not implement anything. If §4–§8 already exist (after a rejected
-review or a build deviation), revise them instead of starting over, and keep
-completed tasks ticked.
+`SPECIFIED`, `PLAN REJECTED`, or `PLAN APPROVED WITH REMARKS`, if §2 or §6 is
+empty, or if a blocking question is open. Do not implement anything. If §4–§8
+already exist (after a rejected review, remarks marked "fix" in the §9
+remarks table, or a build deviation), revise them instead of starting over,
+and keep completed tasks ticked. After remarks, revise only for the remarks
+marked "fix".
 
 1. **Research.** Read the document and the affected code, conventions, tests,
    and build setup. Cite files for facts and mark assumptions.

@@ -25,9 +25,9 @@ without the user, and the user checks the pull request proposal:
 | --- | --- | --- | --- |
 | 1 | `add-feature-request` | Models, objective, premise check, approach options, requirements, assumptions and questions, acceptance criteria | `DRAFT` → `SPECIFIED` |
 | 2 | `plan-feature-request` | Technical approach, tasks, testing strategy, traceability | → `READY FOR PLAN REVIEW` |
-| 3 | `review-feature-plan` | Independent plan review by a different model family, user approval | → `PLAN APPROVED` or `PLAN REJECTED` |
+| 3 | `review-feature-plan` | Independent plan review by a different model family; the user decides each remark; user approval | → `PLAN APPROVED`, `PLAN APPROVED WITH REMARKS`, or `PLAN REJECTED` |
 | 4 | `build-feature-request` | Implementation and verification with evidence | → `IN PROGRESS` → `READY FOR CODE REVIEW` |
-| 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; at most two automatic fix rounds; pull request after the user's check | → `READY FOR PR` or `CHANGES REQUESTED` → `PR OPENED` |
+| 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; at most two automatic fix rounds; the user decides each remark; pull request after the user's check | → `READY FOR PR`, `CODE APPROVED WITH REMARKS`, or `CHANGES REQUESTED` → `PR OPENED` |
 
 A change to the objective, requirements, or acceptance criteria after
 `SPECIFIED` returns the status to `DRAFT`. A pull request is opened only after

@@ -12,10 +12,17 @@
 Status flow: DRAFT → SPECIFIED → READY FOR PLAN REVIEW → PLAN APPROVED →
 IN PROGRESS → READY FOR CODE REVIEW → READY FOR PR → PR OPENED.
 From PLAN APPROVED to READY FOR PR the chain runs without the user: build,
-code review, and at most two fix rounds. The user checks the pull request
-proposal before it is opened (PR OPENED).
+code review, and at most two fix rounds. The user is asked only on a
+deviation, a decision on code-review remarks, or after two failed rounds.
+The user checks the pull request proposal before it is opened (PR OPENED).
 Exceptions:
+- PLAN APPROVED WITH REMARKS: the plan review approved with remarks; the
+  user decides fix or accept per remark; all accepted → PLAN APPROVED; any
+  fix → back to planning (or DRAFT if §1, §2, or §6 change) and a new review.
 - PLAN REJECTED: the plan review rejected the plan; back to planning.
+- CODE APPROVED WITH REMARKS: the code review approved with remarks; the user
+  decides fix or accept per remark; all accepted → READY FOR PR; any fix →
+  IN PROGRESS → READY FOR CODE REVIEW (a fix round) and a new review.
 - CHANGES REQUESTED: the code review found issues; back to the build.
 - BLOCKED: the build cannot continue until the cause is resolved.
 A change to §1, §2, or §6 after SPECIFIED returns the status to DRAFT.
@@ -189,7 +196,7 @@ family than the Specification AI and does not modify files. -->
 - [ ] Traceability is complete.
 - [ ] Security and regression risks are addressed.
 
-**Review result:** [APPROVED / APPROVED WITH CONDITIONS / REJECTED]
+**Review result:** [APPROVED / APPROVED WITH REMARKS / REJECTED]
 
 **Review findings:**
 [Each finding with evidence or stated uncertainty, and the strongest reason
@@ -199,9 +206,13 @@ the plan might fail.]
 [Who responded (the planning session, or the same model family in a new
 session) and the proposed revisions.]
 
-**Conditions and user decisions:**
-[Each condition or disputed finding, and the user's decision: resolve it in
-the plan now, or check it during the build.]
+**Remarks:**
+<!-- Only the user decides fix or accept. A new review fills in the
+re-review result for every remark marked "fix". -->
+
+| ID | Remark | Decision (fix / accept) | Resolved in | Re-review result |
+| --- | --- | --- | --- | --- |
+| [R-001] | [Remark] | [fix / accept] | [Skill and section] | [Resolved / Not resolved] |
 
 ## 10. Implementation & Verification
 
@@ -221,8 +232,7 @@ the plan now, or check it during the build.]
 - [ ] Documentation updated.
 
 **Implementation notes:**
-[Short summary of actual changes, deviations from the plan, and review
-conditions handled.]
+[Short summary of actual changes and deviations from the plan.]
 
 ## 11. Code Review & Definition of Done
 
@@ -238,7 +248,9 @@ modify files. A pull request is opened only after approval. -->
 - [ ] No regressions: existing tests, build, and lint pass.
 - [ ] Security checked: no secrets, safe input handling, no vulnerable
   dependencies.
-- [ ] The code follows project conventions, with no unrelated changes.
+- [ ] The code follows project conventions, with no unrelated changes
+  (workflow updates to this document in each skill's own sections are
+  expected).
 - [ ] Documentation is updated, and file names reflect their contents.
 - [ ] The implementation plan is complete: no placeholders, full
   traceability, and an up-to-date decision log.
@@ -254,7 +266,15 @@ uncertainty.]
 [Who responded (the build session, or the same model family in a new
 session), and the user's decisions on disputed findings.]
 
-**Review result:** [APPROVED / CHANGES REQUESTED]
+**Remarks:**
+<!-- Only the user decides fix or accept. A new review fills in the
+re-review result for every remark marked "fix". -->
+
+| ID | Remark | Decision (fix / accept) | Resolved in | Re-review result |
+| --- | --- | --- | --- | --- |
+| [R-001] | [Remark] | [fix / accept] | [Skill and section] | [Resolved / Not resolved] |
+
+**Review result:** [APPROVED / APPROVED WITH REMARKS / CHANGES REQUESTED]
 
 **Fix rounds:** 0 (at most two automatic rounds)
 

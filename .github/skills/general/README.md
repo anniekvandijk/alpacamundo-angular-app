@@ -20,8 +20,11 @@ implementation plan document, and each skill fills its own sections of it.
 
 From `PLAN APPROVED` to `READY FOR PR`, the chain runs without the user:
 build, code review, and at most two automatic fix rounds. The user is asked
-only on a deviation, a disputed finding, or after two failed rounds. At
+only on a deviation, a disputed finding, a decision on code-review remarks,
+or after two failed rounds. At
 `READY FOR PR`, the user checks the pull request proposal before it is opened.
+When a review approves with remarks, the user always decides fix or accept
+per remark; fixed remarks are reviewed again.
 
 | Status | Set by | Meaning |
 | --- | --- | --- |
@@ -29,11 +32,13 @@ only on a deviation, a disputed finding, or after two failed rounds. At
 | `SPECIFIED` | `add-feature-request` | The user agreed the objective, requirements, and acceptance criteria. |
 | `READY FOR PLAN REVIEW` | `plan-feature-request` | The user agreed the plan. |
 | `PLAN APPROVED` | `review-feature-plan` | The plan was reviewed, and the user approved building. |
+| `PLAN APPROVED WITH REMARKS` | `review-feature-plan` | The plan review approved with remarks; the user decides per remark. All accepted: `PLAN APPROVED`; any fix: back to `plan-feature-request` and a new review. |
 | `PLAN REJECTED` | `review-feature-plan` | The plan needs changes; back to `plan-feature-request`. |
 | `IN PROGRESS` | `build-feature-request` | The build has started. |
 | `BLOCKED` | `build-feature-request` | The build cannot continue until the cause is resolved. |
 | `READY FOR CODE REVIEW` | `build-feature-request` | The build is done and verified. |
 | `CHANGES REQUESTED` | `review-feature-code` | The code review found issues; back to `build-feature-request`. |
+| `CODE APPROVED WITH REMARKS` | `review-feature-code` | The code review approved with remarks; the user decides per remark. All accepted: `READY FOR PR`; any fix: a fix round (`IN PROGRESS` → `READY FOR CODE REVIEW`) and a new review. |
 | `READY FOR PR` | `review-feature-code` | The code review approved the changes; the pull request proposal is shown to the user. |
 | `PR OPENED` | `review-feature-code` | The user approved the proposal, and the pull request is open. |
 
