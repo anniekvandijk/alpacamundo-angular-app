@@ -86,17 +86,24 @@ assumptions.
 1. **Understand.** Restate the goal: who benefits and why. List up to three
    key assumptions (`ASM-001`, ...) with their impact if wrong. Ask the user to
    correct them.
-2. **Challenge.** Is this the right problem? Is there a simpler alternative?
-   What would change the recommendation? Record open questions (`Q-001`, ...)
-   with an owner and whether they block. Ask whether the goal still makes
-   sense.
-3. **Specify.** Propose requirements (`REQ-001`, ...; `MUST`, `SHOULD`, or
-   `COULD`; status `OPEN`) and measurable acceptance criteria (`AC-001`, ...),
-   each linked to one requirement. Every requirement needs at least one
-   criterion. Leave verification to planning. Ask the user to confirm or
-   revise.
-4. **Record.** Write §2, §3, and §6, and log the decisions in §13.
-5. **Agree.** Set `SPECIFIED` only when the user explicitly agrees to §1, §2,
+2. **Challenge the premise.** What might be the wrong problem: a symptom of
+   something else, a goal that a simpler change or no change would meet, or
+   a solution disguised as a problem? What must be clarified before
+   proceeding? Record open questions (`Q-001`, ...) with an owner and whether
+   they block. Record this under "Premise check" in §1, and ask the user to
+   confirm the direction before continuing.
+3. **Propose approaches.** Once the direction is confirmed, propose two
+   approaches: a conventional one, and a more ambitious one that could
+   materially improve the result, with its extra cost and risk. Stay at the
+   level of what the feature does, not how it is built. Let the user choose,
+   and record the options and the choice under "Approach options" in §1.
+4. **Specify.** Based on the chosen approach, propose requirements
+   (`REQ-001`, ...; `MUST`, `SHOULD`, or `COULD`; status `OPEN`) and
+   measurable acceptance criteria (`AC-001`, ...), each linked to one
+   requirement. Every requirement needs at least one criterion. Leave
+   verification to planning. Ask the user to confirm or revise.
+5. **Record.** Write §1, §2, §3, and §6, and log the decisions in §13.
+6. **Agree.** Set `SPECIFIED` only when the user explicitly agrees to §1, §2,
    and §6 and no blocking question remains. Otherwise keep `DRAFT` and say
    what is open. Once `SPECIFIED`, continue immediately with
    `plan-feature-request`.

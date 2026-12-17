@@ -12,9 +12,9 @@ Step 5 of 5 in the feature workflow: add → plan → plan review → build →
 | --- | --- |
 | Document | `docs/features/<feature-name>/implementation-plan.md` |
 | Owns | §11 Code Review & Definition of Done, §12 Code Review AI row |
-| Status | `READY FOR REVIEW` → `READY FOR PR` or `CHANGES REQUESTED` |
+| Status | `READY FOR CODE REVIEW` → `READY FOR PR` or `CHANGES REQUESTED` |
 
-Stop if the status is not `READY FOR REVIEW` or the Implementation AI row is
+Stop if the status is not `READY FOR CODE REVIEW` or the Implementation AI row is
 empty. This review cannot be waived. The reviewer may run tests and builds but does
 not modify files.
 

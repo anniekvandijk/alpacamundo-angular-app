@@ -9,10 +9,10 @@
 > - **Reviewer:** Pending
 
 <!--
-Status flow: DRAFT → SPECIFIED → PLANNED → APPROVED → IN PROGRESS →
-READY FOR REVIEW → READY FOR PR.
+Status flow: DRAFT → SPECIFIED → READY FOR PLAN REVIEW → PLAN APPROVED →
+IN PROGRESS → READY FOR CODE REVIEW → READY FOR PR.
 Exceptions:
-- REJECTED: the plan review rejected the plan; back to planning.
+- PLAN REJECTED: the plan review rejected the plan; back to planning.
 - CHANGES REQUESTED: the code review found issues; back to the build.
 - BLOCKED: the build cannot continue until the cause is resolved.
 A change to §1, §2, or §6 after SPECIFIED returns the status to DRAFT.
@@ -50,6 +50,22 @@ different family than the model they review. Changes are logged in §13. -->
 **Out of scope**
 
 - [What will NOT be implemented?]
+
+**Premise check**
+
+- Might be the wrong problem: [What could make this the wrong problem to
+  solve, or a symptom of another one?]
+- Clarify before proceeding: [What must be known first; link open questions
+  in §3]
+- Direction confirmed: [YYYY-MM-DD, or open]
+
+**Approach options**
+
+- Conventional: [The expected, lower-risk approach]
+- Ambitious: [An approach that could materially improve the result, and at
+  what extra cost or risk]
+- Chosen: [Conventional / Ambitious / combination, with the user's reason
+  and date]
 
 ## 2. Requirements
 

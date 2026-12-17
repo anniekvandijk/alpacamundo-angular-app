@@ -22,10 +22,10 @@ change:
 
 | Step | Skill | Fills | Status |
 | --- | --- | --- | --- |
-| 1 | `add-feature-request` | Models, objective, requirements, assumptions and questions, acceptance criteria | `DRAFT` → `SPECIFIED` |
-| 2 | `plan-feature-request` | Technical approach, tasks, testing strategy, traceability | → `PLANNED` |
-| 3 | `review-feature-plan` | Independent plan review by a different model family, user approval | → `APPROVED` or `REJECTED` |
-| 4 | `build-feature-request` | Implementation and verification with evidence | → `IN PROGRESS` → `READY FOR REVIEW` |
+| 1 | `add-feature-request` | Models, objective, premise check, approach options, requirements, assumptions and questions, acceptance criteria | `DRAFT` → `SPECIFIED` |
+| 2 | `plan-feature-request` | Technical approach, tasks, testing strategy, traceability | → `READY FOR PLAN REVIEW` |
+| 3 | `review-feature-plan` | Independent plan review by a different model family, user approval | → `PLAN APPROVED` or `PLAN REJECTED` |
+| 4 | `build-feature-request` | Implementation and verification with evidence | → `IN PROGRESS` → `READY FOR CODE REVIEW` |
 | 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; pull request | → `READY FOR PR` or `CHANGES REQUESTED` |
 
 A change to the objective, requirements, or acceptance criteria after

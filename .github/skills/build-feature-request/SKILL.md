@@ -12,9 +12,9 @@ code review. Follow the shared rules in `add-feature-request`.
 | --- | --- |
 | Document | `docs/features/<feature-name>/implementation-plan.md` |
 | Owns | §10 Implementation & Verification, the §2 Status column, ticks and evidence in §5 and §6, §12 Implementation AI row |
-| Status | `APPROVED`, `CHANGES REQUESTED`, or `BLOCKED` → `IN PROGRESS` → `READY FOR REVIEW` (or `BLOCKED`) |
+| Status | `PLAN APPROVED`, `CHANGES REQUESTED`, or `BLOCKED` → `IN PROGRESS` → `READY FOR CODE REVIEW` (or `BLOCKED`) |
 
-Stop and explain what is missing if the status is not `APPROVED`,
+Stop and explain what is missing if the status is not `PLAN APPROVED`,
 `CHANGES REQUESTED`, or `BLOCKED`, if §9 has neither a review by a different
 family than the Specification AI nor a user waiver, or if the Human reviewer
 row does not approve building. Do not open a pull request; that follows the
@@ -53,5 +53,5 @@ code review.
    Check the name of every changed file, following the shared rules. Report
    anything missing.
 7. Fill the Implementation AI row with your model family, set
-   `READY FOR REVIEW`, and log it. Refer the user to `review-feature-code`;
+   `READY FOR CODE REVIEW`, and log it. Refer the user to `review-feature-code`;
    do not start the review automatically.

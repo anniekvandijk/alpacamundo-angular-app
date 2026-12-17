@@ -12,9 +12,9 @@ code review. Follow the shared rules in `add-feature-request`.
 | --- | --- |
 | Document | `docs/features/<feature-name>/implementation-plan.md` |
 | Owns | Reviewer in the header, §9 Independent AI Review, §12 Review AI and Human reviewer rows |
-| Status | `PLANNED` → `APPROVED` or `REJECTED` |
+| Status | `READY FOR PLAN REVIEW` → `PLAN APPROVED` or `PLAN REJECTED` |
 
-Stop if the status is not `PLANNED` or the Specification AI row is empty. Do
+Stop if the status is not `READY FOR PLAN REVIEW` or the Specification AI row is empty. Do
 not implement anything.
 
 ## Choose the reviewer
@@ -41,17 +41,20 @@ not implement anything.
    model family; record which. Present the findings and the response to the
    user.
 6. Let the user decide every disputed finding and every condition: resolve it
-   in the plan now, or check it during the build. Apply agreed revisions to
-   §4–§8. Revisions to §1, §2, or §6 go back to `add-feature-request`.
+   in the plan now, or check it during the build. For `APPROVED WITH
+   CONDITIONS`, always present each condition with the concrete plan change
+   it requires, and continue only after the user approves them. Apply agreed
+   revisions to §4–§8. Revisions to §1, §2, or §6 go back to
+   `add-feature-request`.
 
 ## Record
 
 7. Fill §9 (checklist, result, findings, the plan author's response, and the
    conditions and decisions), the Reviewer in the header, and the Review AI
    row.
-8. Set `APPROVED` only when the user explicitly approves building, and record
+8. Set `PLAN APPROVED` only when the user explicitly approves building, and record
    that in the Human reviewer row. If the result is `REJECTED` or the user
-   wants plan changes, set `REJECTED` and refer the user to
-   `plan-feature-request`. Otherwise keep `PLANNED` and say what remains. Log
-   the outcome. Once `APPROVED`, refer the user to `build-feature-request`;
+   wants plan changes, set `PLAN REJECTED` and refer the user to
+   `plan-feature-request`. Otherwise keep `READY FOR PLAN REVIEW` and say what remains. Log
+   the outcome. Once `PLAN APPROVED`, refer the user to `build-feature-request`;
    do not start it automatically.
