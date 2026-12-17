@@ -2,7 +2,7 @@
 
 > **Purpose:** Define, review, and verify a feature before implementation.
 >
-> - **Status:** PLAN APPROVED
+> - **Status:** READY FOR PR
 > - **Feature ID:** FEAT-move-files
 > - **Created:** 2026-12-16
 > - **Author:** User with OpenAI GPT (gpt-6-luna; user-confirmed)
@@ -86,26 +86,26 @@ Priority: MUST / SHOULD / COULD. Status: OPEN / DONE. -->
 
 | ID | Requirement | Priority | Status |
 | --- | --- | --- | --- |
-| REQ-001 | The five feature workflow skills (`add-feature-request`, `plan-feature-request`, `review-feature-plan`, `build-feature-request`, `review-feature-code`) are in `.github/skills/general/`., TASK-026 | MUST | DONE |
-| REQ-002 | The six link and infopage skills are in `.github/skills/project-specific/`, including their `assets`., TASK-026 | MUST | DONE |
+| REQ-001 | The five feature workflow skills (`add-feature-request`, `plan-feature-request`, `review-feature-plan`, `build-feature-request`, `review-feature-code`) are in `.github/skills/general/`. | MUST | DONE |
+| REQ-002 | The six link and infopage skills are in `.github/skills/project-specific/`, including their `assets`. | MUST | DONE |
 | REQ-003 | All eleven skills are discoverable by Copilot after the move. | MUST | DONE |
-| REQ-004 | Every file the reusable workflow needs is in `general/`. The template is in `general/add-feature-request/assets/`., TASK-026 | MUST | DONE |
-| REQ-005 | `general/README.md` contains only information about the skills: which skills there are, what each skill does, the status flow, and a version line. | MUST | OPEN |
-| REQ-006 | In the project README, only the links to moved files (skills, assets, and the template) and the feature workflow section (the introductory sentence and the status table, REQ-014) are updated; the rest of the README is unchanged. | MUST | OPEN |
-| REQ-007 | `general/` works after manual copying into another repository, without Alpacamundo-specific paths or documentation. | MUST | OPEN |
-| REQ-008 | Copied workflows save their implementation plan in `docs/features/<name>/` of the receiving repository. | MUST | OPEN |
-| REQ-009 | A model family the user reported counts as confirmed and is not asked again. If the current session's model family is unknown or differs from "Models", the step runs in a subagent with the agreed model, and that is logged in §13. If a previous step's family in §12 is missing or unknown, the user is asked., TASK-026 | MUST | OPEN |
-| REQ-010 | Baseline commits: at `PLAN APPROVED` the plan document is committed; after an approved code review, the review results are committed before the pull request., TASK-026 | MUST | OPEN |
-| REQ-011 | `build-feature-request` starts without a scope confirmation., TASK-026 | MUST | OPEN |
-| REQ-012 | From `PLAN APPROVED`, build, code review, and at most two fix rounds for `CHANGES REQUESTED` run without the user up to `READY FOR PR`, except on a deviation, a decision on code-review remarks, or after two failed rounds. | MUST | OPEN |
-| REQ-013 | At `READY FOR PR`, the pull request proposal is shown: title `<Feature title> (FEAT-<feature-name>)`; a description with summary, changes, a REQ/AC/result table, tests, reviews, and a link to the implementation plan; and the source branch as base. After the user's approval: push, open a normal pull request, record the link in §11, and set `PR OPENED`. If that fails, the status stays `READY FOR PR` and the reason is reported., TASK-026 | MUST | OPEN |
-| REQ-014 | `PR OPENED` and the unattended chain appear in the template, `general/README.md`, and the project README., TASK-026 | MUST | OPEN |
-| REQ-015 | The plan review has the results `APPROVED`, `APPROVED WITH REMARKS`, or `REJECTED`; `APPROVED WITH REMARKS` sets the status `PLAN APPROVED WITH REMARKS` and replaces `APPROVED WITH CONDITIONS`. The user decides fix or accept per remark: all accepted gives `PLAN APPROVED`; any fix goes back to `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change), followed by a new plan review. | MUST | OPEN |
-| REQ-016 | The code review has the results `APPROVED`, `APPROVED WITH REMARKS`, or `CHANGES REQUESTED`; `APPROVED WITH REMARKS` sets the status `CODE APPROVED WITH REMARKS`. The user decides fix or accept per remark: all accepted gives `READY FOR PR`; any fix starts a fix round in `build-feature-request` that counts toward the two fix rounds, followed by a new code review. | MUST | OPEN |
-| REQ-017 | §9 and §11 of the template contain a remarks table with the columns ID, remark, the user's decision (fix or accept), resolved in, and re-review result. | MUST | OPEN |
-| REQ-018 | A new review checks every remark marked "fix" and records in the remarks table whether it is resolved. | MUST | OPEN |
-| REQ-019 | The code review treats updates to `implementation-plan.md` by the workflow skills in their own sections as expected; a change outside a skill's own sections is reported as a finding. | MUST | OPEN |
-| REQ-020 | `PLAN APPROVED WITH REMARKS` and `CODE APPROVED WITH REMARKS` appear in the template, `general/README.md`, and the project README; `APPROVED WITH CONDITIONS` no longer appears in `general/` or the project README. | MUST | OPEN |
+| REQ-004 | Every file the reusable workflow needs is in `general/`. The template is in `general/add-feature-request/assets/`. | MUST | DONE |
+| REQ-005 | `general/README.md` contains only information about the skills: which skills there are, what each skill does, the status flow, and a version line. | MUST | DONE |
+| REQ-006 | In the project README, only the links to moved files (skills, assets, and the template) and the feature workflow section (the introductory sentence and the status table, REQ-014) are updated; the rest of the README is unchanged. | MUST | DONE |
+| REQ-007 | `general/` works after manual copying into another repository, without Alpacamundo-specific paths or documentation. | MUST | DONE |
+| REQ-008 | Copied workflows save their implementation plan in `docs/features/<name>/` of the receiving repository. | MUST | DONE |
+| REQ-009 | A model family the user reported counts as confirmed and is not asked again. If the current session's model family is unknown or differs from "Models", the step runs in a subagent with the agreed model, and that is logged in §13. If a previous step's family in §12 is missing or unknown, the user is asked. | MUST | DONE |
+| REQ-010 | Baseline commits: at `PLAN APPROVED` the plan document is committed; after an approved code review, the review results are committed before the pull request. | MUST | DONE |
+| REQ-011 | `build-feature-request` starts without a scope confirmation. | MUST | DONE |
+| REQ-012 | From `PLAN APPROVED`, build, code review, and at most two fix rounds for `CHANGES REQUESTED` run without the user up to `READY FOR PR`, except on a deviation, a decision on code-review remarks, or after two failed rounds. | MUST | DONE |
+| REQ-013 | At `READY FOR PR`, the pull request proposal is shown: title `<Feature title> (FEAT-<feature-name>)`; a description with summary, changes, a REQ/AC/result table, tests, reviews, and a link to the implementation plan; and the source branch as base. After the user's approval: push, open a normal pull request, record the link in §11, and set `PR OPENED`. If that fails, the status stays `READY FOR PR` and the reason is reported. | MUST | DONE |
+| REQ-014 | `PR OPENED` and the unattended chain appear in the template, `general/README.md`, and the project README. | MUST | DONE |
+| REQ-015 | The plan review has the results `APPROVED`, `APPROVED WITH REMARKS`, or `REJECTED`; `APPROVED WITH REMARKS` sets the status `PLAN APPROVED WITH REMARKS` and replaces `APPROVED WITH CONDITIONS`. The user decides fix or accept per remark: all accepted gives `PLAN APPROVED`; any fix goes back to `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change), followed by a new plan review. | MUST | DONE |
+| REQ-016 | The code review has the results `APPROVED`, `APPROVED WITH REMARKS`, or `CHANGES REQUESTED`; `APPROVED WITH REMARKS` sets the status `CODE APPROVED WITH REMARKS`. The user decides fix or accept per remark: all accepted gives `READY FOR PR`; any fix starts a fix round in `build-feature-request` that counts toward the two fix rounds, followed by a new code review. | MUST | DONE |
+| REQ-017 | §9 and §11 of the template contain a remarks table with the columns ID, remark, the user's decision (fix or accept), resolved in, and re-review result. | MUST | DONE |
+| REQ-018 | A new review checks every remark marked "fix" and records in the remarks table whether it is resolved. | MUST | DONE |
+| REQ-019 | The code review treats updates to `implementation-plan.md` by the workflow skills in their own sections as expected; a change outside a skill's own sections is reported as a finding. | MUST | DONE |
+| REQ-020 | `PLAN APPROVED WITH REMARKS` and `CODE APPROVED WITH REMARKS` appear in the template, `general/README.md`, and the project README; `APPROVED WITH CONDITIONS` no longer appears in `general/` or the project README. | MUST | DONE |
 
 ## 3. Assumptions & Open Questions
 
@@ -296,39 +296,39 @@ Tasks are small, independently verifiable, and linked to requirements. -->
   - Requirements: REQ-001, REQ-002, REQ-004 to REQ-006, REQ-009 to REQ-014
   - Component: repository
   - Verification: the listed tests
-- [ ] **TASK-018:** (Runs after TASK-026.) Portability rerun: copy the edited `general/` into an empty `.github/skills/` of a new git repository in `$env:TEMP\move-files-portability-3`, which the user opens in VS Code, and run a "hello" feature through the new chain up to `READY FOR PR`, declining the pull request (no remote). Then remove the temporary repositories, including `move-files-spike`, `move-files-portability`, and `move-files-portability-2`.
+- [x] **TASK-018:** (Runs after TASK-026.) Portability rerun: copy the edited `general/` into an empty `.github/skills/` of a new git repository in `$env:TEMP\move-files-portability-3`, which the user opens in VS Code, and run a "hello" feature through the new chain up to `READY FOR PR`, declining the pull request (no remote). Then remove the temporary repositories, including `move-files-spike`, `move-files-portability`, and `move-files-portability-2`.
   - Requirements: REQ-007, REQ-008
   - Component: disposable receiving repository
   - Verification: TEST-007
-- [ ] **TASK-019:** (Runs last.) Check that each changed file's name still reflects its contents.
+- [x] **TASK-019:** (Runs last.) Check that each changed file's name still reflects its contents.
   - Requirements: all
   - Component: all changed files
   - Verification: review of the changed-file list
-- [ ] **TASK-020:** In `review-feature-plan`: change the Status row to `READY FOR PLAN REVIEW` → `PLAN APPROVED`, `PLAN APPROVED WITH REMARKS`, or `PLAN REJECTED`; change the proposed results to `APPROVED`, `APPROVED WITH REMARKS`, or `REJECTED`; replace step 6 (the plan author applying condition revisions) with: on `APPROVED WITH REMARKS`, set `PLAN APPROVED WITH REMARKS`, log it, fill the §9 remarks table, and always ask the user to decide fix or accept per remark (only the user decides), recording the decision and "Resolved in"; all accepted → `PLAN APPROVED` (step 8); any fix → refer to `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change). In step 7, replace "conditions and decisions" with the remarks table; in step 8, make sure `PLAN APPROVED WITH REMARKS` is not overwritten by `PLAN REJECTED` or `READY FOR PLAN REVIEW`. Add to step 4: if the remarks table has remarks marked "fix", the reviewer checks each first and the skill fills "Re-review result".
+- [x] **TASK-020:** In `review-feature-plan`: change the Status row to `READY FOR PLAN REVIEW` → `PLAN APPROVED`, `PLAN APPROVED WITH REMARKS`, or `PLAN REJECTED`; change the proposed results to `APPROVED`, `APPROVED WITH REMARKS`, or `REJECTED`; replace step 6 (the plan author applying condition revisions) with: on `APPROVED WITH REMARKS`, set `PLAN APPROVED WITH REMARKS`, log it, fill the §9 remarks table, and always ask the user to decide fix or accept per remark (only the user decides), recording the decision and "Resolved in"; all accepted → `PLAN APPROVED` (step 8); any fix → refer to `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change). In step 7, replace "conditions and decisions" with the remarks table; in step 8, make sure `PLAN APPROVED WITH REMARKS` is not overwritten by `PLAN REJECTED` or `READY FOR PLAN REVIEW`. Add to step 4: if the remarks table has remarks marked "fix", the reviewer checks each first and the skill fills "Re-review result".
   - Requirements: REQ-015, REQ-018
   - Component: `review-feature-plan/SKILL.md`
   - Verification: TEST-015, TEST-018
-- [ ] **TASK-021:** In `plan-feature-request`: accept `PLAN APPROVED WITH REMARKS` as a starting status (Status row and stop rule), and revise §4–§8 for the remarks marked "fix".
+- [x] **TASK-021:** In `plan-feature-request`: accept `PLAN APPROVED WITH REMARKS` as a starting status (Status row and stop rule), and revise §4–§8 for the remarks marked "fix".
   - Requirements: REQ-015
   - Component: `plan-feature-request/SKILL.md`
   - Verification: TEST-015
-- [ ] **TASK-022:** In `review-feature-code`: add `CODE APPROVED WITH REMARKS` to the Status row; change the proposed results to `APPROVED`, `APPROVED WITH REMARKS`, or `CHANGES REQUESTED`; on `APPROVED WITH REMARKS`, set `CODE APPROVED WITH REMARKS`, log it, fill the §11 remarks table, and always ask the user to decide fix or accept per remark (only the user decides), recording the decision and "Resolved in"; add `APPROVED WITH REMARKS` to the reasons in step 4 for asking the user; all accepted → step 7 (`READY FOR PR`, log, commit the review results), then step 8; any fix → only the fix-round check of step 6, without setting `CHANGES REQUESTED`; the build then sets `IN PROGRESS` and afterwards `READY FOR CODE REVIEW`. In step 3: the reviewer first checks every remark marked "fix" and the skill fills "Re-review result"; updates to `implementation-plan.md` by the workflow skills in their own sections are expected and excluded from "no unrelated changes"; a change outside a skill's own sections is a finding.
+- [x] **TASK-022:** In `review-feature-code`: add `CODE APPROVED WITH REMARKS` to the Status row; change the proposed results to `APPROVED`, `APPROVED WITH REMARKS`, or `CHANGES REQUESTED`; on `APPROVED WITH REMARKS`, set `CODE APPROVED WITH REMARKS`, log it, fill the §11 remarks table, and always ask the user to decide fix or accept per remark (only the user decides), recording the decision and "Resolved in"; add `APPROVED WITH REMARKS` to the reasons in step 4 for asking the user; all accepted → step 7 (`READY FOR PR`, log, commit the review results), then step 8; any fix → only the fix-round check of step 6, without setting `CHANGES REQUESTED`; the build then sets `IN PROGRESS` and afterwards `READY FOR CODE REVIEW`. In step 3: the reviewer first checks every remark marked "fix" and the skill fills "Re-review result"; updates to `implementation-plan.md` by the workflow skills in their own sections are expected and excluded from "no unrelated changes"; a change outside a skill's own sections is a finding.
   - Requirements: REQ-016, REQ-018, REQ-019
   - Component: `review-feature-code/SKILL.md`
   - Verification: TEST-016, TEST-018, TEST-019
-- [ ] **TASK-023:** In `build-feature-request`: accept `CODE APPROVED WITH REMARKS` as a starting status (Status row and stop rule); after it, set `IN PROGRESS` as usual, the scope is the remarks marked "fix" in §11, and the hand-over sets `READY FOR CODE REVIEW`. In step 2, remove "and handle the review conditions marked for the build".
+- [x] **TASK-023:** In `build-feature-request`: accept `CODE APPROVED WITH REMARKS` as a starting status (Status row and stop rule); after it, set `IN PROGRESS` as usual, the scope is the remarks marked "fix" in §11, and the hand-over sets `READY FOR CODE REVIEW`. In step 2, remove "and handle the review conditions marked for the build".
   - Requirements: REQ-016
   - Component: `build-feature-request/SKILL.md`
   - Verification: TEST-016
-- [ ] **TASK-024:** In the template: add both statuses to the status comment; change the §9 result to `[APPROVED / APPROVED WITH REMARKS / REJECTED]` and replace "Conditions and user decisions" with a remarks table; add a remarks table to §11 and change its result to `[APPROVED / APPROVED WITH REMARKS / CHANGES REQUESTED]`; both tables have the columns ID, Remark, Decision (fix / accept), Resolved in, Re-review result; change the DoD item to "no unrelated changes (workflow updates to this document in each skill's own sections are expected)"; in the status comment, name a decision on code-review remarks as a reason the chain asks the user; in the §10 implementation notes placeholder, remove "and review conditions handled".
+- [x] **TASK-024:** In the template: add both statuses to the status comment; change the §9 result to `[APPROVED / APPROVED WITH REMARKS / REJECTED]` and replace "Conditions and user decisions" with a remarks table; add a remarks table to §11 and change its result to `[APPROVED / APPROVED WITH REMARKS / CHANGES REQUESTED]`; both tables have the columns ID, Remark, Decision (fix / accept), Resolved in, Re-review result; change the DoD item to "no unrelated changes (workflow updates to this document in each skill's own sections are expected)"; in the status comment, name a decision on code-review remarks as a reason the chain asks the user; in the §10 implementation notes placeholder, remove "and review conditions handled".
   - Requirements: REQ-017, REQ-019, REQ-020
   - Component: template
   - Verification: TEST-017, TEST-019, TEST-020
-- [ ] **TASK-025:** Add both statuses to the status flow and table in `general/README.md`, and to rows 3 and 5 of the feature workflow table in the project README; add "a decision on code-review remarks" to the `general/README.md` sentence on when the user is asked; search `general/` and `README.md` for `WITH CONDITIONS` and remove what remains.
+- [x] **TASK-025:** Add both statuses to the status flow and table in `general/README.md`, and to rows 3 and 5 of the feature workflow table in the project README; add "a decision on code-review remarks" to the `general/README.md` sentence on when the user is asked; search `general/` and `README.md` for `WITH CONDITIONS` and remove what remains.
   - Requirements: REQ-005, REQ-006, REQ-020
   - Component: two READMEs
   - Verification: TEST-005, TEST-006, TEST-020
-- [ ] **TASK-026:** Commit the part 3 code changes on `feature/move-files` (not this document), then rerun TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-020.
+- [x] **TASK-026:** Commit the part 3 code changes on `feature/move-files` (not this document), then rerun TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-020.
   - Requirements: REQ-001, REQ-002, REQ-004 to REQ-006, REQ-009 to REQ-020
   - Component: repository
   - Verification: the listed tests
@@ -354,71 +354,71 @@ Every requirement has at least one measurable criterion. -->
   - Requirement: REQ-004
   - Verification: TEST-004
   - Evidence: Passed (TEST-004, 2026-12-17): new template path exists, old path does not; the five `SKILL.md` files reference only `./assets/...` and `docs/features/...` output; `git grep` for old paths outside this document finds nothing.
-- [ ] **AC-005:** `general/README.md` names all five workflow skills, with a short description of each, the status flow, and exactly one version line in the form `Version: <major>.<minor>.<patch>`, starting at `1.0.0`; it covers no other topics, such as installation or project conventions.
+- [x] **AC-005:** `general/README.md` names all five workflow skills, with a short description of each, the status flow, and exactly one version line in the form `Version: <major>.<minor>.<patch>`, starting at `1.0.0`; it covers no other topics, such as installation or project conventions.
   - Requirement: REQ-005
   - Verification: TEST-005
-  - Evidence: Passed (TEST-005, 2026-12-17): `general/README.md` lists the five skills with descriptions and the status flow; exactly one line `Version: 1.0.0`.
-- [ ] **AC-006:** Every relative link in the project README points to an existing file, and `git diff README.md` shows only changed link paths and changes in the feature workflow section (the introductory sentence and the status table).
+  - Evidence: Passed (TEST-005, 2026-12-17, after `fca6241`): `general/README.md` lists the five skills with descriptions, the status flow with `PR OPENED` and both remark statuses; exactly one line `Version: 1.0.0`.
+- [x] **AC-006:** Every relative link in the project README points to an existing file, and `git diff README.md` shows only changed link paths and changes in the feature workflow section (the introductory sentence and the status table).
   - Requirement: REQ-006
   - Verification: TEST-006
-  - Evidence: Passed (TEST-006, 2026-12-17): all 10 relative links in `README.md` resolve; `git diff updating-and-cleaning -- README.md` shows only the four changed link paths.
-- [ ] **AC-007:** In a disposable repository with an empty `.github/skills/` and a copy of `general/`, all five skills are discovered, a test feature "hello.txt" runs through the workflow to `READY FOR PR`, and a case-insensitive search of the copy for `alpacamundo` and `src/app` finds nothing.
+  - Evidence: Passed (TEST-006, 2026-12-17, after `fca6241`): all 10 relative links in `README.md` resolve; `git diff updating-and-cleaning -- README.md` shows only the four link paths, the introductory sentence, and rows 3 and 5 of the feature workflow table.
+- [x] **AC-007:** In a disposable repository with an empty `.github/skills/` and a copy of `general/`, all five skills are discovered, a test feature "hello.txt" runs through the workflow to `READY FOR PR`, and a case-insensitive search of the copy for `alpacamundo` and `src/app` finds nothing.
   - Requirement: REQ-007
   - Verification: TEST-007
-  - Evidence: Passed (TEST-007, 2026-12-17): in `%TEMP%\move-files-portability`, the user saw all five skills and ran the "hello-file" feature to `READY FOR PR` (plan review APPROVED WITH CONDITIONS, code review APPROVED, by `gemini-4-neon`); a search of the copy for `alpacamundo` and `src/app` found 0 matches.
-- [ ] **AC-008:** In that test, the implementation plan is at `docs/features/<name>/implementation-plan.md` in the receiving repository.
+  - Evidence: Passed (TEST-007, 2026-12-17, human-observed plus checks): in `%TEMP%\move-files-portability-3` with a copy of `general/` after `fca6241`, the user saw all five skills, and the feature `create-hello-txt-with-hello-world` reached `READY FOR PR` (plan review and code review `APPROVED WITH REMARKS`, remarks decided by the user, pull request declined); commits `85b5a6c` (plan), `7299b28` (code), `d7b6590`, `e1b0b80` (review); `hello.txt` contains "Hello, world!"; a search of the copy for `alpacamundo` and `src/app` found 0 matches. The "fix" route for remarks was not exercised (all remarks accepted).
+- [x] **AC-008:** In that test, the implementation plan is at `docs/features/<name>/implementation-plan.md` in the receiving repository.
   - Requirement: REQ-008
   - Verification: TEST-007
-  - Evidence: Passed (TEST-007, 2026-12-17): `docs/features/hello-file/implementation-plan.md` exists in the receiving repository; `hello.txt` contains "Hello, world".
+  - Evidence: Passed (TEST-007, 2026-12-17): `docs/features/create-hello-txt-with-hello-world/implementation-plan.md` existed in the receiving repository.
 
-- [ ] **AC-009:** The shared rules in `add-feature-request` state that a user-reported model family counts as confirmed; that if the current session's family is unknown or differs from "Models", the step runs in a subagent with the agreed model, logged in §13; and that if a previous step's family in §12 is missing or unknown, the user is asked. `review-feature-plan` and `review-feature-code` no longer ask to confirm a user-reported family.
+- [x] **AC-009:** The shared rules in `add-feature-request` state that a user-reported model family counts as confirmed; that if the current session's family is unknown or differs from "Models", the step runs in a subagent with the agreed model, logged in §13; and that if a previous step's family in §12 is missing or unknown, the user is asked. `review-feature-plan` and `review-feature-code` no longer ask to confirm a user-reported family.
   - Requirement: REQ-009
   - Verification: TEST-009
-  - Evidence: Passed (TEST-009, 2026-12-17): `add-feature-request` shared rules contain the confirmed, subagent, and ask-the-user rules; the "Models" choice text is gone; 0 matches for the old confirm or empty-row stop in both review skills (commit `36815e3`).
-- [ ] **AC-010:** `review-feature-plan` commits the plan document at `PLAN APPROVED`, and `review-feature-code` describes committing the review results before the pull request; in this feature's history, a plan commit precedes the first code commit.
+  - Evidence: Passed (TEST-009, 2026-12-17, after `fca6241`): the shared rules contain the confirmed, subagent, and ask-the-user rules (4 matches); the only old-pattern match is the unrelated "Ask the user to confirm or revise" in the specification step; neither review skill stops on an empty row.
+- [x] **AC-010:** `review-feature-plan` commits the plan document at `PLAN APPROVED`, and `review-feature-code` describes committing the review results before the pull request; in this feature's history, a plan commit precedes the first code commit.
   - Requirement: REQ-010
   - Verification: TEST-010
-  - Evidence: Passed (TEST-010, 2026-12-17): `review-feature-plan` step 8 logs, then commits only the document; `review-feature-code` step 7 commits the review results; `43e5046` (plan only) precedes the code commit `36815e3`.
-- [ ] **AC-011:** `build-feature-request` contains no scope-confirmation step.
+  - Evidence: Passed (TEST-010, 2026-12-17): `review-feature-plan` step 8 logs, then commits only the document; `review-feature-code` step 8 commits the review results; plan-only commits precede code commits: `43e5046` before `36815e3`, and `5ed355d` (only this document) before `fca6241`.
+- [x] **AC-011:** `build-feature-request` contains no scope-confirmation step.
   - Requirement: REQ-011
   - Verification: TEST-011
   - Evidence: Passed (TEST-011, 2026-12-17): 0 matches for "Confirm the scope" in `build-feature-request`.
-- [ ] **AC-012:** The skills describe the unattended chain from `PLAN APPROVED` to `READY FOR PR`, with at most two fix rounds; in this feature's §13, no user question is logged between `PLAN APPROVED` and `READY FOR CODE REVIEW` except for a deviation or a decision on review remarks.
+- [x] **AC-012:** The skills describe the unattended chain from `PLAN APPROVED` to `READY FOR PR`, with at most two fix rounds; in this feature's §13, no user question is logged between `PLAN APPROVED` and `READY FOR CODE REVIEW` except for a deviation or a decision on review remarks.
   - Requirement: REQ-012
   - Verification: TEST-012
-  - Evidence: Passed (TEST-012, 2026-12-17): the three chain skills describe the automatic hand-overs and the check-before-increment two-round limit; §13 has no user question between `PLAN APPROVED` and the deviation below, other than the planned TEST-007 step.
-- [ ] **AC-013:** `review-feature-code` describes the pull request proposal (title in the form `<Feature title> (FEAT-<feature-name>)`, the six description parts, and the base) and the steps after approval (push, open a normal pull request, record the link in §11, and set `PR OPENED`, falling back to `READY FOR PR` if that fails).
+  - Evidence: Passed (TEST-012, 2026-12-17, re-verified): the three chain skills describe the automatic hand-overs, the check-before-increment two-round limit, and the remark decisions; §13 from the latest `PLAN APPROVED` (`5ed355d`) to `READY FOR CODE REVIEW` has no user question other than the planned TEST-007 step.
+- [x] **AC-013:** `review-feature-code` describes the pull request proposal (title in the form `<Feature title> (FEAT-<feature-name>)`, the six description parts, and the base) and the steps after approval (push, open a normal pull request, record the link in §11, and set `PR OPENED`, falling back to `READY FOR PR` if that fails).
   - Requirement: REQ-013
   - Verification: TEST-013
-  - Evidence: Passed (TEST-013, 2026-12-17): `review-feature-code` steps 8 and 9 describe the title format, six description parts, base with ahead-commit disclosure, push, normal pull request, link, `PR OPENED`, and fallback.
-- [ ] **AC-014:** The template, `general/README.md`, and the project README all show `PR OPENED` in the status flow and describe the unattended chain.
+  - Evidence: Passed (TEST-013, 2026-12-17, after `fca6241`): `review-feature-code` steps 9 and 10 describe the title format, the six description parts, the base with ahead-commit disclosure, push, normal pull request, link, `PR OPENED`, and the fallback (6 matches).
+- [x] **AC-014:** The template, `general/README.md`, and the project README all show `PR OPENED` in the status flow and describe the unattended chain.
   - Requirement: REQ-014
   - Verification: TEST-014
-  - Evidence: Passed (TEST-014, 2026-12-17): `PR OPENED` found in the template (3), `general/README.md` (2), and `README.md` (1); all three describe the chain; "confirms every status" no longer appears in `README.md`.
-- [ ] **AC-015:** `review-feature-plan` names the results `APPROVED`, `APPROVED WITH REMARKS`, and `REJECTED` and the status `PLAN APPROVED WITH REMARKS`, and describes the user's decision per remark, all accepted → `PLAN APPROVED`, and any fix → `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change) followed by a new review; `plan-feature-request` accepts `PLAN APPROVED WITH REMARKS` as a starting status.
+  - Evidence: Passed (TEST-014, 2026-12-17, after `fca6241`): `PR OPENED` found in the template (3), `general/README.md` (2), and `README.md` (1); all three describe the chain; "confirms every status" no longer appears in `README.md`.
+- [x] **AC-015:** `review-feature-plan` names the results `APPROVED`, `APPROVED WITH REMARKS`, and `REJECTED` and the status `PLAN APPROVED WITH REMARKS`, and describes the user's decision per remark, all accepted → `PLAN APPROVED`, and any fix → `plan-feature-request` (or `add-feature-request` if §1, §2, or §6 change) followed by a new review; `plan-feature-request` accepts `PLAN APPROVED WITH REMARKS` as a starting status.
   - Requirement: REQ-015
   - Verification: TEST-015
-  - Evidence: [Filled in during build]
-- [ ] **AC-016:** `review-feature-code` names the results `APPROVED`, `APPROVED WITH REMARKS`, and `CHANGES REQUESTED` and the status `CODE APPROVED WITH REMARKS`, and describes the user's decision per remark, all accepted → `READY FOR PR`, and any fix → a fix round that increments "Fix rounds" followed by a new code review; `build-feature-request` accepts `CODE APPROVED WITH REMARKS` as a starting status.
+  - Evidence: Passed (TEST-015, 2026-12-17): `review-feature-plan` names the three results and `PLAN APPROVED WITH REMARKS`, always asks the user per remark, all accepted → `PLAN APPROVED`, any fix → `plan-feature-request` or `add-feature-request` and a new review, and step 8 does not overwrite the remark status; `plan-feature-request` accepts `PLAN APPROVED WITH REMARKS` (Status row and stop rule). Observed in TEST-007: `PLAN APPROVED WITH REMARKS` with R-001 to R-004 decided by the user.
+- [x] **AC-016:** `review-feature-code` names the results `APPROVED`, `APPROVED WITH REMARKS`, and `CHANGES REQUESTED` and the status `CODE APPROVED WITH REMARKS`, and describes the user's decision per remark, all accepted → `READY FOR PR`, and any fix → a fix round that increments "Fix rounds" followed by a new code review; `build-feature-request` accepts `CODE APPROVED WITH REMARKS` as a starting status.
   - Requirement: REQ-016
   - Verification: TEST-016
-  - Evidence: [Filled in during build]
-- [ ] **AC-017:** The template contains, in both §9 and §11, a remarks table with the columns ID, remark, decision (fix or accept), resolved in, and re-review result.
+  - Evidence: Passed (TEST-016, 2026-12-17): `review-feature-code` names the three results and `CODE APPROVED WITH REMARKS`, always asks the user per remark, all accepted → step 8 (`READY FOR PR`), any fix → no `CHANGES REQUESTED`, the "Fix rounds" check, then the build sets `IN PROGRESS` and `READY FOR CODE REVIEW`; `build-feature-request` accepts `CODE APPROVED WITH REMARKS` (Status row, stop rule, scope). Observed in TEST-007: `CODE APPROVED WITH REMARKS` → `READY FOR PR` after the user's decisions.
+- [x] **AC-017:** The template contains, in both §9 and §11, a remarks table with the columns ID, remark, decision (fix or accept), resolved in, and re-review result.
   - Requirement: REQ-017
   - Verification: TEST-017
-  - Evidence: [Filled in during build]
-- [ ] **AC-018:** Both review skills instruct a new review to check every remark marked "fix" and fill in its re-review result.
+  - Evidence: Passed (TEST-017, 2026-12-17): the header `| ID | Remark | Decision (fix / accept) | Resolved in | Re-review result |` appears in the template at line 213 (§9) and line 273 (§11).
+- [x] **AC-018:** Both review skills instruct a new review to check every remark marked "fix" and fill in its re-review result.
   - Requirement: REQ-018
   - Verification: TEST-018
-  - Evidence: [Filled in during build]
-- [ ] **AC-019:** `review-feature-code` states that plan updates by the workflow skills in their own sections are expected, the Definition of Done item "no unrelated changes" excludes them, and a change outside a skill's own sections is a finding.
+  - Evidence: Passed (TEST-018, 2026-12-17): `review-feature-plan` step 4 and `review-feature-code` step 3 instruct checking every remark marked "fix" and filling "Re-review result".
+- [x] **AC-019:** `review-feature-code` states that plan updates by the workflow skills in their own sections are expected, the Definition of Done item "no unrelated changes" excludes them, and a change outside a skill's own sections is a finding.
   - Requirement: REQ-019
   - Verification: TEST-019
-  - Evidence: [Filled in during build]
-- [ ] **AC-020:** A search for `PLAN APPROVED WITH REMARKS` and `CODE APPROVED WITH REMARKS` finds both in the template, `general/README.md`, and `README.md`; a search for `WITH CONDITIONS` in `general/` and `README.md` finds nothing.
+  - Evidence: Passed (TEST-019, 2026-12-17): `review-feature-code` step 3 states that plan updates in each skill's own sections are expected and not unrelated changes, and that a change outside a skill's own sections is a finding; the template DoD item names the exception. Observed in TEST-007: the DoD item "no unrelated changes" passed with plan updates present.
+- [x] **AC-020:** A search for `PLAN APPROVED WITH REMARKS` and `CODE APPROVED WITH REMARKS` finds both in the template, `general/README.md`, and `README.md`; a search for `WITH CONDITIONS` in `general/` and `README.md` finds nothing.
   - Requirement: REQ-020
   - Verification: TEST-020
-  - Evidence: [Filled in during build]
+  - Evidence: Passed (TEST-020, 2026-12-17): both statuses found in the template, `general/README.md`, and `README.md` (3 files each); 0 matches for `WITH CONDITIONS` in `.github/skills/general` and `README.md`.
 
 ## 7. Testing Strategy
 
@@ -460,20 +460,20 @@ Unit, Integration, API, End-to-end, Regression, Security, Manual. -->
 
 | Requirement | Task | Acceptance criteria | Test |
 | --- | --- | --- | --- |
-| REQ-001 | TASK-003, TASK-009, TASK-017 | AC-001 | TEST-001 |
-| REQ-002 | TASK-004, TASK-009, TASK-017 | AC-002 | TEST-002, TEST-008 |
+| REQ-001 | TASK-003, TASK-009, TASK-017, TASK-026 | AC-001 | TEST-001 |
+| REQ-002 | TASK-004, TASK-009, TASK-017, TASK-026 | AC-002 | TEST-002, TEST-008 |
 | REQ-003 | TASK-001, TASK-009 | AC-003 | TEST-003 |
-| REQ-004 | TASK-005, TASK-008, TASK-009, TASK-017 | AC-004 | TEST-004 |
+| REQ-004 | TASK-005, TASK-008, TASK-009, TASK-017, TASK-026 | AC-004 | TEST-004 |
 | REQ-005 | TASK-006, TASK-016, TASK-017, TASK-025, TASK-026 | AC-005 | TEST-005 |
 | REQ-006 | TASK-002, TASK-007, TASK-008, TASK-016, TASK-017, TASK-025, TASK-026 | AC-006 | TEST-006 |
 | REQ-007 | TASK-005, TASK-010, TASK-018 | AC-007 | TEST-007 |
 | REQ-008 | TASK-005, TASK-010, TASK-018 | AC-008 | TEST-007 |
-| REQ-009 | TASK-012, TASK-017 | AC-009 | TEST-009 |
-| REQ-010 | TASK-011, TASK-013, TASK-015, TASK-017 | AC-010 | TEST-010 |
-| REQ-011 | TASK-014, TASK-017 | AC-011 | TEST-011 |
+| REQ-009 | TASK-012, TASK-017, TASK-026 | AC-009 | TEST-009 |
+| REQ-010 | TASK-011, TASK-013, TASK-015, TASK-017, TASK-026 | AC-010 | TEST-010 |
+| REQ-011 | TASK-014, TASK-017, TASK-026 | AC-011 | TEST-011 |
 | REQ-012 | TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-026 | AC-012 | TEST-012 |
-| REQ-013 | TASK-015, TASK-017 | AC-013 | TEST-013 |
-| REQ-014 | TASK-016, TASK-017 | AC-014 | TEST-014 |
+| REQ-013 | TASK-015, TASK-017, TASK-026 | AC-013 | TEST-013 |
+| REQ-014 | TASK-016, TASK-017, TASK-026 | AC-014 | TEST-014 |
 | REQ-015 | TASK-020, TASK-021, TASK-026 | AC-015 | TEST-015 |
 | REQ-016 | TASK-022, TASK-023, TASK-026 | AC-016 | TEST-016 |
 | REQ-017 | TASK-024, TASK-026 | AC-017 | TEST-017 |
@@ -531,18 +531,18 @@ This planning session (Anthropic Claude, `claude-opus-5.5`; verified) checked th
 **Implementation**
 
 - [x] Implementation started (requires approval).
-- [ ] All tasks completed.
-- [ ] No unrelated changes introduced.
+- [x] All tasks completed.
+- [x] No unrelated changes introduced.
 
 **Verification**
 
-- [ ] All automated tests passed.
-- [ ] All acceptance criteria verified.
-- [ ] No unresolved critical issues.
-- [ ] Documentation updated.
+- [x] All automated tests passed.
+- [x] All acceptance criteria verified.
+- [x] No unresolved critical issues.
+- [x] Documentation updated.
 
 **Implementation notes:**
-TASK-001 to TASK-010 completed on `feature/move-files` (commit `bb304b1` plus uncommitted moves): eleven skills moved with `git mv`, the template moved to `general/add-feature-request/assets/`, `general/README.md` added, four README links updated. The spike folder `%TEMP%\move-files-spike` could not be removed while open in VS Code. Deviation 2026-12-17: during TASK-010 the user found four workflow improvements (model confirmation, baseline commits, no build scope confirmation, automatic code review and `PR OPENED`) and chose to include them in this feature; this changes §1 and §2, so the request returned to `DRAFT`. Part 2 (2026-12-17): TASK-011 plan-only commit `43e5046`; TASK-012 to TASK-016 edited the four skills, the template, and both READMEs; TASK-017 code commit `36815e3` (including the part 1 moves) and TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-014 passed (`npm run build -- --configuration development` exit 0). TASK-018 (TEST-007) in `%TEMP%\move-files-portability-2`: the user saw all five skills (screenshot) and the "hello" feature reached `READY FOR PR`; temporary repositories not yet removed. Deviation 2026-12-17: from the portability run, the user asked for (1) a separate status for a review approved with remarks (`PLAN APPROVED WITH REMARKS`, and an equivalent for the code review), decided by the user, after which the plan is adjusted (or `DRAFT` if §1, §2, or §6 change) and reviewed again; and (2) the code review must expect updates to `implementation-plan.md`, because every step updates it. The user chose to include these in this feature; this changes §1, §2, and §6, so the request returned to `DRAFT`.
+TASK-001 to TASK-010 completed on `feature/move-files` (commit `bb304b1` plus uncommitted moves): eleven skills moved with `git mv`, the template moved to `general/add-feature-request/assets/`, `general/README.md` added, four README links updated. The spike folder `%TEMP%\move-files-spike` could not be removed while open in VS Code. Deviation 2026-12-17: during TASK-010 the user found four workflow improvements (model confirmation, baseline commits, no build scope confirmation, automatic code review and `PR OPENED`) and chose to include them in this feature; this changes §1 and §2, so the request returned to `DRAFT`. Part 2 (2026-12-17): TASK-011 plan-only commit `43e5046`; TASK-012 to TASK-016 edited the four skills, the template, and both READMEs; TASK-017 code commit `36815e3` (including the part 1 moves) and TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-014 passed (`npm run build -- --configuration development` exit 0). TASK-018 (TEST-007) in `%TEMP%\move-files-portability-2`: the user saw all five skills (screenshot) and the "hello" feature reached `READY FOR PR`; temporary repositories not yet removed. Deviation 2026-12-17: from the portability run, the user asked for (1) a separate status for a review approved with remarks (`PLAN APPROVED WITH REMARKS`, and an equivalent for the code review), decided by the user, after which the plan is adjusted (or `DRAFT` if §1, §2, or §6 change) and reviewed again; and (2) the code review must expect updates to `implementation-plan.md`, because every step updates it. The user chose to include these in this feature; this changes §1, §2, and §6, so the request returned to `DRAFT`. Part 3 (2026-12-17): plan commit `5ed355d`; TASK-020 to TASK-025 edited `review-feature-plan`, `plan-feature-request`, `review-feature-code`, `build-feature-request`, the template (remark statuses, remarks tables in §9 and §11, DoD exception, removed "review conditions"), and both READMEs; TASK-026 code commit `fca6241`; TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-020 passed (`npm run build -- --configuration development` exit 0). Small correction during the build: an extra `CODE APPROVED WITH REMARKS` option in the template's §11 "Final status" was removed again because it was not planned. TASK-018: the first report of the `move-files-portability-3` run did not match the repository (status `SPECIFIED`); the user continued the run, and it then reached `READY FOR PR` (evidence in AC-007). Temporary repositories `move-files-spike`, `move-files-portability`, and `move-files-portability-2` were removed; `move-files-portability-3` is emptied but the folder itself is locked by an open VS Code window. TASK-019: the changed files (four `SKILL.md` files, the template, two READMEs) still match their names. Fix round 1 (2026-12-17): R-001: removed the stray `, TASK-026` from eight §2 requirement texts (restored exactly to the agreed text of `43e5046`) and added TASK-026 to the same eight §8 rows (17 rows now list TASK-026, matching TASK-026); this corrects an editing error outside the build's own sections, by the user's decision. R-002: `review-feature-plan` step 6 "Any fix" now completes step 7 before referring the user on; commit `fffcd9d`. TEST-001, TEST-004, TEST-015, TEST-018, and TEST-020 rerun and pass.
 
 ## 11. Code Review & Definition of Done
 
@@ -552,34 +552,51 @@ modify files. A pull request is opened only after approval. -->
 
 **Definition of Done**
 
-- [ ] All tasks are completed and all acceptance criteria are verified with
+- [x] All tasks are completed and all acceptance criteria are verified with
   evidence.
-- [ ] The reviewer reran the tests independently, and they pass.
-- [ ] No regressions: existing tests, build, and lint pass.
-- [ ] Security checked: no secrets, safe input handling, no vulnerable
+- [x] The reviewer reran the tests independently, and they pass.
+- [x] No regressions: existing tests, build, and lint pass.
+- [x] Security checked: no secrets, safe input handling, no vulnerable
   dependencies.
-- [ ] The code follows project conventions, with no unrelated changes.
-- [ ] Documentation is updated, and file names reflect their contents.
-- [ ] The implementation plan is complete: no placeholders, full
-  traceability, and an up-to-date decision log.
+- [x] The code follows project conventions, with no unrelated changes. (R-001 resolved in fix round 1.)
+- [x] Documentation is updated, and file names reflect their contents.
+- [x] The implementation plan is complete: no placeholders, full
+  traceability, and an up-to-date decision log. (R-001 resolved in fix round 1.)
 
 **Independent test results:**
-[Commands run, environment, and results.]
+Reviewer: Google Gemini (`gemini-4-neon`), 2026-12-17, on `feature/move-files` (commits up to `fca6241` plus the uncommitted build updates to this document), Windows PowerShell.
+- TEST-001, TEST-002, TEST-004, TEST-005, TEST-006: pass (`Get-ChildItem`, `Test-Path`, `git grep`, link script, `git diff updating-and-cleaning...HEAD -- README.md`).
+- TEST-003 and TEST-007 (human-observed): recorded evidence judged sufficient; all 11 `name:` fields match their directories; 0 matches for `alpacamundo|src/app` in `general/`.
+- TEST-008: `npm.cmd run build -- --configuration development`, exit 0.
+- Lint: `npm.cmd run lint`, 0 errors, 16 pre-existing warnings in `src/app/` (no `src/` files changed); the process did not exit by itself and was stopped after the summary.
+- TEST-009 to TEST-020: pass (scripts and reading of the five skills, the template, and both READMEs; plan-only commits `43e5046` before `36815e3` and `5ed355d` before `fca6241`).
 
 **Review findings:**
-[Each finding with severity and evidence (file and line) or stated
-uncertainty.]
+1. R-001, Major: commit `5ed355d` appended `, TASK-026` to the requirement text of eight §2 rows (REQ-001, REQ-002, REQ-004, REQ-009, REQ-010, REQ-011, REQ-013, REQ-014; `implementation-plan.md` lines 89 to 102) instead of the §8 rows, so §8 still misses TASK-026 for those requirements although §9 says it was added. Breaks §2 ownership and full traceability.
+2. R-002, Minor: in `review-feature-plan/SKILL.md` step 6, the "Any fix" branch does not say to complete step 7 (§9, header Reviewer, Review AI row) before referring the user on, unlike "All accepted" (`SKILL.md:54-59`).
+- No regressions, security issues, or file-name issues; the build's updates to this document stayed within its own sections.
+
+Review 2 (after fix round 1), Google Gemini (`gemini-4-neon`), 2026-12-17: R-001 and R-002 resolved; no new findings. The R-001 restoration of §2 to its agreed text was judged acceptable (user-authorized, logged). Reran TEST-001, TEST-002, TEST-004 to TEST-006, and TEST-008 to TEST-020: all pass; `npm.cmd run build -- --configuration development` exit 0; `npm.cmd run lint` exit 0 (0 errors, 16 pre-existing warnings); 0 matches for `alpacamundo|src/app` in `general/`.
 
 **Implementer's response:**
-[Who responded (the build session, or the same model family in a new
-session), and the user's decisions on disputed findings.]
+The build session (Anthropic Claude, `claude-opus-5.5`; verified) checked both remarks and accepts them. R-001 was caused by its own editing script during the plan revision (the regex matched the first table with the REQ rows, §2, instead of §8).
 
-**Review result:** [APPROVED / CHANGES REQUESTED]
+**Remarks:**
+<!-- Only the user decides fix or accept. A new review fills in the
+re-review result for every remark marked "fix". -->
 
-**Final status:** [READY FOR PR / INCOMPLETE]
+| ID | Remark | Decision (fix / accept) | Resolved in | Re-review result |
+| --- | --- | --- | --- | --- |
+| R-001 | Remove `, TASK-026` from eight §2 requirement texts and add TASK-026 to the same eight §8 rows. | fix (user, 2026-12-17) | `build-feature-request`, fix round 1: §2 requirement texts restored and §8 rows corrected (correction of an editing error, by the user's decision) | Resolved (review 2: §2 texts match `43e5046`; TASK-026 in all 17 §8 rows) |
+| R-002 | `review-feature-plan` step 6, "Any fix": also complete step 7 before referring the user on. | fix (user, 2026-12-17) | `build-feature-request`, fix round 1: `review-feature-plan/SKILL.md` step 6 | Resolved (review 2: commit `fffcd9d`, `SKILL.md:53-55`) |
+
+**Review result:** APPROVED (review 2; review 1: APPROVED WITH REMARKS)
+
+**Fix rounds:** 1 (at most two automatic rounds)
+
+**Final status:** READY FOR PR
 
 **Pull request:** [Link, once opened]
-
 ## 12. Approval
 
 <!-- Each skill fills its own row. Model families are marked verified or
@@ -590,8 +607,8 @@ user-reported. -->
 | Specification AI | Anthropic Claude (`claude-opus-5.5`; verified by the runtime) | Plan extended for part 3 (review remarks); agreed by the user | 2026-12-17 |
 | Review AI | Google Gemini (`gemini-4-neon`; verified by the runtime) | APPROVED WITH CONDITIONS (part 3); conditions resolved in the plan | 2026-12-17 |
 | Human reviewer | User (@anniekvandijk-gt) | Approved the conditions (with the user's route for condition 1) and building | 2026-12-17 |
-| Implementation AI | [Model family] | [Decision] | [Date] |
-| Code Review AI | [Model family] | [Decision] | [Date] |
+| Implementation AI | Anthropic Claude (`claude-opus-5.5`; verified by the runtime) | Built and verified parts 1 to 3 and fix round 1 (R-001, R-002); ready for code review | 2026-12-17 |
+| Code Review AI | Google Gemini (`gemini-4-neon`; verified by the runtime) | APPROVED (review 2, after fix round 1 for R-001 and R-002) | 2026-12-17 |
 
 **Implementation is only authorized after the required plan review approval.
 A pull request is only authorized after the code review approval.**
@@ -633,3 +650,10 @@ decision, and change to an agreed section. Newest last. -->
 - 2026-12-17 — add-feature-request — Specification extended for the review-remarks deviation. Premise checked; direction: a separate "approved with remarks" status for both reviews. Q-005 to Q-007 answered (accept without change allowed; `CODE APPROVED WITH REMARKS`; fixes count toward the two rounds). ASM-004 to ASM-006 confirmed. Approach: ambitious (remarks table, re-check of fixed remarks, section-ownership check). Added REQ-015 to REQ-020 and AC-015 to AC-020; REQ-012 and AC-012 now also allow a decision on review remarks, so AC-012 must be re-verified. The user explicitly agreed to §1, §2, and §6; no blocking questions. Status `DRAFT` → `SPECIFIED`.
 - 2026-12-17 — plan-feature-request — Plan extended for REQ-015 to REQ-020 (part 3, review remarks): §4 part 3 and bootstrap added, facts and risks updated; TASK-020 to TASK-026 added; TASK-018 now uses `move-files-portability-3` and runs after TASK-026; TEST-015 to TEST-020 added and TEST-012 updated; §8 extended. TASK-001 to TASK-017 stay ticked. The user agreed to the plan. Status `SPECIFIED` → `READY FOR PLAN REVIEW`.
 - 2026-12-17 — review-feature-plan — Fourth independent review by Google Gemini (`gemini-4-neon`; verified), for part 3: APPROVED WITH CONDITIONS, six findings. The plan author (this planning session, `claude-opus-5.5`; verified) accepted all six. The user approved condition 1 with their own route (always ask the user per remark; a fix goes `IN PROGRESS` → `READY FOR CODE REVIEW`, not `CHANGES REQUESTED`), condition 2, and findings 3 to 6, all resolved in §4, §5, §7, and §8, and explicitly approved building. Status `READY FOR PLAN REVIEW` → `PLAN APPROVED`.
+- 2026-12-17 — build-feature-request — Status `PLAN APPROVED` → `IN PROGRESS`, started automatically after the plan commit `5ed355d`; no scope confirmation. Scope: TASK-020 to TASK-026, then TASK-018 and TASK-019. Implementation model: Anthropic Claude (`claude-opus-5.5`; verified).
+- 2026-12-17 — build-feature-request — TASK-018 to TASK-026 done; code commit `fca6241`; AC-005 to AC-020 passed with evidence in §6 (AC-012 re-verified), REQ-005 to REQ-020 set to `DONE`. TEST-007 (planned, human-observed): the first report did not match the repository, the user continued the run, and it reached `READY FOR PR` with both remark statuses used. Temporary repositories removed except an empty, locked `move-files-portability-3` folder. Status `IN PROGRESS` → `READY FOR CODE REVIEW`; `review-feature-code` starts automatically.
+- 2026-12-17 — review-feature-code — Independent code review by Google Gemini (`gemini-4-neon`; verified): APPROVED WITH REMARKS, R-001 (Major, §2/§8 TASK-026 misplacement) and R-002 (Minor, `review-feature-plan` step 6 "Any fix" skips step 7). Implementer (the build session, `claude-opus-5.5`; verified) accepted both. Status `READY FOR CODE REVIEW` → `CODE APPROVED WITH REMARKS`; the user's decision per remark is pending.
+- 2026-12-17 — review-feature-code — The user decided R-001: fix and R-002: fix. Status stays `CODE APPROVED WITH REMARKS` (not `CHANGES REQUESTED`); final status `INCOMPLETE`. "Fix rounds" was 0 (below 2), so it is now 1, and `build-feature-request` starts automatically for the remarks marked "fix".
+- 2026-12-17 — build-feature-request — Fix round 1: status `CODE APPROVED WITH REMARKS` → `IN PROGRESS`, no scope confirmation. Scope: R-001 and R-002, marked "fix" by the user in §11.
+- 2026-12-17 — build-feature-request — Fix round 1 done: R-001 (§2 texts restored, §8 completed) and R-002 (commit `fffcd9d`); affected tests rerun and pass. Status `IN PROGRESS` → `READY FOR CODE REVIEW`; `review-feature-code` starts automatically.
+- 2026-12-17 — review-feature-code — Review 2 by Google Gemini (`gemini-4-neon`; verified): R-001 and R-002 resolved, no new findings, all Definition of Done items hold: APPROVED. Status and final status `READY FOR PR`; review results committed.
