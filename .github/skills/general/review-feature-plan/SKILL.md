@@ -14,13 +14,13 @@ code review. Follow the shared rules in `add-feature-request`.
 | Owns | Reviewer in the header, §9 Independent AI Review, §12 Review AI and Human reviewer rows |
 | Status | `READY FOR PLAN REVIEW` → `PLAN APPROVED` or `PLAN REJECTED` |
 
-Stop if the status is not `READY FOR PLAN REVIEW` or the Specification AI row is empty. Do
-not implement anything.
+Stop if the status is not `READY FOR PLAN REVIEW`. Do not implement anything.
 
 ## Choose the reviewer
 
-1. Ask the user to confirm the Specification AI's model family if it is not
-   verified.
+1. Confirm the Specification AI's model family as in the shared rules: a
+   verified or user-reported family in §12 counts as confirmed; if it is
+   missing or unknown, ask the user.
 2. Use the reviewer model from the document's "Models" section. It must be
    from a different family than the Specification AI. Send nothing to other
    external services without explicit approval. If no other family is
@@ -52,9 +52,11 @@ not implement anything.
 7. Fill §9 (checklist, result, findings, the plan author's response, and the
    conditions and decisions), the Reviewer in the header, and the Review AI
    row.
-8. Set `PLAN APPROVED` only when the user explicitly approves building, and record
-   that in the Human reviewer row. If the result is `REJECTED` or the user
-   wants plan changes, set `PLAN REJECTED` and refer the user to
-   `plan-feature-request`. Otherwise keep `READY FOR PLAN REVIEW` and say what remains. Log
-   the outcome. Once `PLAN APPROVED`, refer the user to `build-feature-request`;
-   do not start it automatically.
+8. Set `PLAN APPROVED` only when the user explicitly approves building, and
+   record that in the Human reviewer row. Log it in §13, then commit only the
+   document (`git commit -- <document path>`), so the plan commit precedes
+   any code commit. Then start `build-feature-request` automatically; from
+   here the chain runs without the user up to `READY FOR PR`. If the result
+   is `REJECTED` or the user wants plan changes, set `PLAN REJECTED`, log it,
+   and refer the user to `plan-feature-request`. Otherwise keep
+   `READY FOR PLAN REVIEW`, log it, and say what remains.

@@ -16,9 +16,10 @@ Production build:
 ## Feature requests
 
 Each feature has one document, `docs/features/<feature-name>/implementation-plan.md`,
-based on the [implementation plan template](docs/features/implementation-plan-template.md).
-Five skills each fill their own sections, and the user confirms every status
-change:
+based on the [implementation plan template](.github/skills/general/add-feature-request/assets/implementation-plan-template.md).
+Five skills each fill their own sections. The user agrees the specification,
+the plan, and building; from `PLAN APPROVED` to `READY FOR PR` the chain runs
+without the user, and the user checks the pull request proposal:
 
 | Step | Skill | Fills | Status |
 | --- | --- | --- | --- |
@@ -26,7 +27,7 @@ change:
 | 2 | `plan-feature-request` | Technical approach, tasks, testing strategy, traceability | → `READY FOR PLAN REVIEW` |
 | 3 | `review-feature-plan` | Independent plan review by a different model family, user approval | → `PLAN APPROVED` or `PLAN REJECTED` |
 | 4 | `build-feature-request` | Implementation and verification with evidence | → `IN PROGRESS` → `READY FOR CODE REVIEW` |
-| 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; pull request | → `READY FOR PR` or `CHANGES REQUESTED` |
+| 5 | `review-feature-code` | Independent code review by a different model family than the implementer: tests, regressions, security, Definition of Done; at most two automatic fix rounds; pull request after the user's check | → `READY FOR PR` or `CHANGES REQUESTED` → `PR OPENED` |
 
 A change to the objective, requirements, or acceptance criteria after
 `SPECIFIED` returns the status to `DRAFT`. A pull request is opened only after
@@ -147,17 +148,17 @@ read-only Observable API, with string values for link types.
 ### Adding a link with Copilot
 
 Ask Copilot to add a new link to use the repository's
-[add-link skill](.github/skills/add-link/SKILL.md). It guides you through title,
+[add-link skill](.github/skills/project-specific/add-link/SKILL.md). It guides you through title,
 URL, an existing category, an image or image source, and a description.
 It confirms the content, derives the slug from the title and uses the
-[entry template](.github/skills/add-link/assets/link.template.md).
+[entry template](.github/skills/project-specific/add-link/assets/link.template.md).
 The body can contain Markdown or HTML. After saving, it runs
 `npm run content:build` to validate the complete store, including the new entry.
 
 ### Editing a link with Copilot
 
 Ask Copilot to edit an existing link to use the repository's
-[edit-link skill](.github/skills/edit-link/SKILL.md). It helps select the
+[edit-link skill](.github/skills/project-specific/edit-link/SKILL.md). It helps select the
 entry and confirm the requested changes, retains the existing slug unless
 explicitly changed, and validates the content after saving.
 

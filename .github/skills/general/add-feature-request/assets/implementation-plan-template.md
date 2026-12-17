@@ -10,7 +10,10 @@
 
 <!--
 Status flow: DRAFT → SPECIFIED → READY FOR PLAN REVIEW → PLAN APPROVED →
-IN PROGRESS → READY FOR CODE REVIEW → READY FOR PR.
+IN PROGRESS → READY FOR CODE REVIEW → READY FOR PR → PR OPENED.
+From PLAN APPROVED to READY FOR PR the chain runs without the user: build,
+code review, and at most two fix rounds. The user checks the pull request
+proposal before it is opened (PR OPENED).
 Exceptions:
 - PLAN REJECTED: the plan review rejected the plan; back to planning.
 - CHANGES REQUESTED: the code review found issues; back to the build.
@@ -253,7 +256,9 @@ session), and the user's decisions on disputed findings.]
 
 **Review result:** [APPROVED / CHANGES REQUESTED]
 
-**Final status:** [READY FOR PR / INCOMPLETE]
+**Fix rounds:** 0 (at most two automatic rounds)
+
+**Final status:** [READY FOR PR / PR OPENED / INCOMPLETE]
 
 **Pull request:** [Link, once opened]
 

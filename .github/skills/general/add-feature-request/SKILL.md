@@ -11,7 +11,7 @@ code review.
 | | |
 | --- | --- |
 | Document | `docs/features/<feature-name>/implementation-plan.md` |
-| Template | `docs/features/implementation-plan-template.md` |
+| Template | [assets/implementation-plan-template.md](./assets/implementation-plan-template.md) |
 | Owns | Header, Models, §1 Objective, §2 Requirements, §3 Assumptions & Open Questions, §6 Acceptance Criteria (behavior and requirement) |
 | Status | new → `DRAFT` → `SPECIFIED` |
 
@@ -25,7 +25,11 @@ These rules apply to all five feature workflow skills.
   questions as resolved.
 - Log every status change, user agreement, and decision in §13 with the date.
 - Record model families as verified (reported by the runtime) or
-  user-reported. Ask if unknown; never guess.
+  user-reported; both count as confirmed and are not asked again. If the
+  current session's family is unknown or differs from "Models", run the step
+  in a subagent with the agreed model, without asking, and log it in §13. If
+  a previous step's family in §12 is missing or unknown, ask the user; never
+  guess.
 - Once the user agrees, write the change without asking separately for
   permission.
 - A change to §1, §2, or §6 after `SPECIFIED` returns the status to `DRAFT`.
@@ -49,9 +53,9 @@ Defaults for new requests:
 - Later skills use the models in the document without asking again; they only
   name the model they use. A later change by the user is recorded the same
   way.
-- If the current session runs a different model than the step needs, say so.
-  Offer to run the step in a subagent with the agreed model, or let the user
-  switch models in the model picker.
+- If the current session runs a different or unknown model than the step
+  needs, run the step in a subagent with the agreed model and log it in §13,
+  as in the shared rules.
 - Run reviews as read-only subagents with the agreed reviewer model. A
   reviewer must always be from a different family than the model it reviews;
   if a change would break that, point it out and ask for another model.
